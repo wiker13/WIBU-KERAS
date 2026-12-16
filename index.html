@@ -1,268 +1,453 @@
 
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#160526">
-  <meta name="description" content="Website resmi komunitas clan WIBU KERAS.">
-  <title>WIBU KERAS — Official Community</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09000f">
+<meta name="description" content="Website resmi komunitas clan WIBU KERAS.">
+<title>WIBU KERAS — Official Community</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      min-height: 100vh;
-      padding: 25px 14px;
-      background:
-        radial-gradient(ellipse at 15% 10%, #52116d 0%, transparent 45%),
-        radial-gradient(ellipse at 90% 90%, #7b155c 0%, transparent 40%),
-        #090510;
-      color: #fff;
-      font-family: Arial, sans-serif;
-    }
+:root {
+  --purple: #bd24ff;
+  --pink: #f044ff;
+  --light: #e9aaff;
+  --bg: #08000e;
+}
 
-    .container {
-      max-width: 580px;
-      margin: auto;
-      padding: 30px 20px;
-      border: 1px solid #8c32c9;
-      border-radius: 28px;
-      background: rgba(25, 7, 43, 0.92);
-      box-shadow: 0 0 30px #8b20c955;
-    }
+body {
+  min-height: 100vh;
+  padding: 20px 12px;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at top, #391052 0%, transparent 55%),
+    radial-gradient(ellipse at bottom, #4c0759 0%, transparent 55%),
+    var(--bg);
+  overflow-x: hidden;
+}
 
-    .hero {
-      text-align: center;
-      padding: 15px 0 28px;
-    }
+.container {
+  position: relative;
+  max-width: 650px;
+  margin: auto;
+  padding: 20px 18px 30px;
+  border: 2px solid #a91cdb;
+  border-radius: 28px;
+  background: rgba(13, 3, 22, .94);
+  box-shadow:
+    0 0 15px #b526ff88,
+    inset 0 0 25px #9b19cf22;
+  overflow: hidden;
+}
 
-    .logo {
-      width: 112px;
-      height: 112px;
-      margin: auto auto 20px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 45px;
-      background: linear-gradient(135deg, #321052, #a32288);
-      border: 3px solid #ec56db;
-      box-shadow: 0 0 22px #d52bff;
-    }
+/* DEKORASI SAKURA */
 
-    h1 {
-      font-size: 32px;
-      letter-spacing: 3px;
-      background: linear-gradient(90deg, #d99aff, #ff3dba);
-      color: transparent;
-      background-clip: text;
-      -webkit-background-clip: text;
-    }
+.container::before,
+.container::after {
+  position: absolute;
+  font-size: 90px;
+  opacity: .23;
+  pointer-events: none;
+  z-index: 0;
+}
 
-    .slogan {
-      margin-top: 10px;
-      color: #36dcff;
-      font-size: 20px;
-      letter-spacing: 5px;
-    }
+.container::before {
+  content: "🌸";
+  top: 12px;
+  left: -25px;
+}
 
-    .welcome {
-      margin-top: 18px;
-      color: #c7a9d7;
-      font-size: 14px;
-      line-height: 1.7;
-    }
+.container::after {
+  content: "🌸";
+  bottom: 10px;
+  right: -20px;
+}
 
-    .tags {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 20px;
-    }
+.hero, .section-title, .menu, .share, footer {
+  position: relative;
+  z-index: 1;
+}
 
-    .tag {
-      padding: 8px 14px;
-      border: 1px solid #7836a0;
-      border-radius: 30px;
-      color: #d8a3ff;
-      background: #35164d;
-      font-size: 12px;
-    }
+/* HEADER */
 
-    .section-title {
-      margin: 10px 0 15px;
-      color: #e9b7ff;
-      font-size: 15px;
-      letter-spacing: 2px;
-    }
+.hero {
+  text-align: center;
+  padding-bottom: 30px;
+}
 
-    .menu {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
+.hero-art {
+  height: 225px;
+  margin: -20px -18px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(to bottom, transparent 50%, #0d0316 100%),
+    url("assets/wibu-banner.jpg") center 35% / cover no-repeat,
+    radial-gradient(circle, #7214a2, #13001f);
+  position: relative;
+}
 
-    .card {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      padding: 17px;
-      border: 1px solid #633184;
-      border-radius: 19px;
-      background: linear-gradient(110deg, #29103f, #1b0c2d);
-      text-decoration: none;
-      color: white;
-      transition: 0.25s;
-    }
+.logo {
+  width: 145px;
+  height: 145px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 4px solid #ed3cff;
+  background:
+    url("assets/wibu-logo.jpg") center / cover no-repeat,
+    linear-gradient(135deg, #48105e, #a51b91);
+  box-shadow:
+    0 0 12px #e42bff,
+    0 0 30px #c323ff,
+    0 0 55px #a31cff88;
+}
 
-    .card:active {
-      transform: scale(0.97);
-      border-color: #ed50e2;
-    }
+.hero h1 {
+  margin-top: -5px;
+  font-size: clamp(35px, 9vw, 55px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  background: linear-gradient(100deg, #ff145d, #ff69e9, #ffffff);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 0 10px #e51bff88);
+}
 
-    .icon {
-      width: 55px;
-      height: 55px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border: 1px solid #a74be2;
-      border-radius: 15px;
-      background: #391654;
-      font-size: 27px;
-    }
+.slogan {
+  margin-top: 5px;
+  color: #ed58ff;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  text-shadow: 0 0 12px #d323ff;
+}
 
-    .info {
-      flex: 1;
-    }
+.welcome {
+  margin: 22px auto 18px;
+  max-width: 500px;
+  color: #e5c6f4;
+  font-size: 15px;
+  line-height: 1.7;
+}
 
-    .info h3 {
-      font-size: 16px;
-      margin-bottom: 7px;
-    }
+.tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
-    .info p {
-      color: #bca5cc;
-      font-size: 12px;
-      line-height: 1.5;
-    }
+.tag {
+  padding: 10px 18px;
+  border: 1px solid #bb27ef;
+  border-radius: 30px;
+  background: #290b3c;
+  color: #f0b1ff;
+  font-size: 13px;
+  box-shadow: 0 0 8px #a21bd944;
+}
 
-    .arrow {
-      color: #e34cfa;
-      font-size: 23px;
-    }
+/* JUDUL MENU */
 
-    .share {
-      margin-top: 25px;
-      padding: 15px;
-      border: 1px dashed #b33fbc;
-      border-radius: 15px;
-      text-align: center;
-      color: #ff83dc;
-      font-size: 14px;
-    }
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: #ee67ff;
+  font-size: 19px;
+  letter-spacing: 2px;
+}
 
-    footer {
-      margin-top: 25px;
-      text-align: center;
-      color: #987ca9;
-      font-size: 11px;
-      line-height: 1.8;
-    }
+.section-title::after {
+  content: "";
+  height: 2px;
+  flex: 1;
+  background: linear-gradient(90deg, #c52aff, transparent);
+}
 
-    @media (max-width: 380px) {
-      .container {
-        padding: 24px 14px;
-      }
-      h1 {
-        font-size: 26px;
-      }
-      .card {
-        padding: 13px;
-      }
-    }
-  </style>
+/* MENU */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-height: 105px;
+  padding: 14px 17px;
+  border: 2px solid #a51bd7;
+  border-radius: 23px;
+  background: linear-gradient(110deg, #210a35, #10051c);
+  text-decoration: none;
+  color: white;
+  box-shadow:
+    0 0 8px #ce2aff88,
+    inset 0 0 12px #8c18ba22;
+  transition: .25s ease;
+}
+
+.card:hover {
+  border-color: #ff55ff;
+  box-shadow:
+    0 0 15px #e32cff,
+    inset 0 0 20px #b61bff44;
+  transform: translateY(-3px);
+}
+
+.card:active {
+  transform: scale(.97);
+}
+
+.icon {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #c02aff;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #32104f, #180a2b);
+  box-shadow: 0 0 12px #a91cff88;
+  font-size: 42px;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.info h3 {
+  margin-bottom: 6px;
+  font-size: 20px;
+}
+
+.info p {
+  color: #d5a8ec;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: #e33bff;
+  font-size: 38px;
+  font-weight: bold;
+  text-shadow: 0 0 12px #d31cff;
+}
+
+/* SHARE */
+
+.share {
+  width: 100%;
+  margin-top: 30px;
+  padding: 18px 12px;
+  border: 2px solid #b82be5;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #20082f, #3b104f, #20082f);
+  color: #ff85ff;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 0 12px #c128ff66;
+  transition: .2s;
+}
+
+.share:active {
+  transform: scale(.97);
+  background: #53136c;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 28px;
+  color: #b38cbd;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 420px) {
+  body {
+    padding: 12px 8px;
+  }
+
+  .container {
+    padding: 17px 12px 25px;
+    border-radius: 23px;
+  }
+
+  .hero-art {
+    margin: -17px -12px 0;
+    height: 205px;
+  }
+
+  .logo {
+    width: 125px;
+    height: 125px;
+  }
+
+  .card {
+    min-height: 95px;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .icon {
+    width: 67px;
+    height: 67px;
+    font-size: 35px;
+  }
+
+  .info h3 {
+    font-size: 17px;
+  }
+
+  .info p {
+    font-size: 12px;
+  }
+
+  .arrow {
+    font-size: 30px;
+  }
+
+  .section-title {
+    font-size: 16px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <main class="container">
 
-    <header class="hero">
+<main class="container">
+
+  <header class="hero">
+
+    <div class="hero-art">
       <div class="logo">🌸</div>
-
-      <h1>WIBU KERAS</h1>
-
-      <div class="slogan">二次元最高</div>
-
-      <p class="welcome">
-        Selamat datang di komunitas clan Wibu Keras.
-        Bersatu, berkembang, dan menjadi yang terkuat!
-      </p>
-
-      <div class="tags">
-        <span class="tag">⚔️ Anime</span>
-        <span class="tag">🎮 Game</span>
-        <span class="tag">🎀 Otaku</span>
-      </div>
-    </header>
-
-    <h2 class="section-title">✦ MENU KOMUNITAS</h2>
-
-    <section class="menu">
-
-      <a class="card" href="https://chat.whatsapp.com/KTSF6tm74Q4GftQAm6IwOf?s=cl&p=a&iam=2">
-        <div class="icon">🌐</div>
-        <div class="info">
-          <h3>Ruang Public</h3>
-          <p>Grup chat utama semua member. Ngobrol dan berbagi meme.</p>
-        </div>
-        <span class="arrow">➜</span>
-      </a>
-
-      <a class="card" href="https://chat.whatsapp.com/LxfAloSWFB116uIPBsmmCH?s=cl&p=a&iam=2">
-        <div class="icon">🎣</div>
-        <div class="info">
-          <h3>Info Mancing</h3>
-          <p>Informasi seputar wibufish.</p>
-        </div>
-        <span class="arrow">➜</span>
-      </a>
-
-      <a class="card" href="https://chat.whatsapp.com/BYA3lXUgFfo2jFjkxEjueF?s=cl&p=a&iam=2">
-        <div class="icon">👑</div>
-        <div class="info">
-          <h3>Info Premium</h3>
-          <p>Informasi premium khusus member clan.</p>
-        </div>
-        <span class="arrow">➜</span>
-      </a>
-
-      <a class="card" href="https://chat.whatsapp.com/FM9SbG3qdO5EeDPVN1VaNR?s=cl&p=a&iam=2">
-        <div class="icon">🎮</div>
-        <div class="info">
-          <h3>Ruang Bot & Game</h3>
-          <p>Bebas main bot,game,download video.</p>
-        </div>
-        <span class="arrow">➜</span>
-      </a>
-
-    </section>
-
-    <div class="share">
-      🎁 SHARE KE SESAMA WIBU
     </div>
 
-    <footer>
-      © 2026 WIBU KERAS<br>
-      二次元最高 — Bersama Kita Kuat
-    </footer>
+    <h1>WIBU KERAS</h1>
 
-  </main>
+    <div class="slogan">二次元最高</div>
+
+    <p class="welcome">
+      Selamat datang di komunitas clan Wibu Keras.
+      Bersatu, berkembang, dan menjadi yang terkuat!
+    </p>
+
+    <div class="tags">
+      <span class="tag">⚔️ Anime</span>
+      <span class="tag">🎮 Game</span>
+      <span class="tag">🎀 Otaku</span>
+    </div>
+
+  </header>
+
+  <h2 class="section-title">
+    ✦ MENU KOMUNITAS
+  </h2>
+
+  <section class="menu">
+
+    <a class="card"
+       href="https://chat.whatsapp.com/KTSF6tm74Q4GftQAm6IwOf?s=cl&p=a&iam=2">
+      <div class="icon">🌐</div>
+      <div class="info">
+        <h3>Ruang Public</h3>
+        <p>Grup chat utama semua member. Ngobrol dan berbagi meme.</p>
+      </div>
+      <span class="arrow">➜</span>
+    </a>
+
+    <a class="card"
+       href="https://chat.whatsapp.com/LxfAloSWFB116uIPBsmmCH?s=cl&p=a&iam=2">
+      <div class="icon">🎣</div>
+      <div class="info">
+        <h3>Info Mancing</h3>
+        <p>Informasi seputar wibufish.</p>
+      </div>
+      <span class="arrow">➜</span>
+    </a>
+
+    <a class="card"
+       href="https://chat.whatsapp.com/BYA3lXUgFfo2jFjkxEjueF?s=cl&p=a&iam=2">
+      <div class="icon">👑</div>
+      <div class="info">
+        <h3>Info Premium</h3>
+        <p>Informasi premium khusus member clan.</p>
+      </div>
+      <span class="arrow">➜</span>
+    </a>
+
+    <a class="card"
+       href="https://chat.whatsapp.com/FM9SbG3qdO5EeDPVN1VaNR?s=cl&p=a&iam=2">
+      <div class="icon">🎮</div>
+      <div class="info">
+        <h3>Ruang Bot & Game</h3>
+        <p>Bebas main bot, game, download video dll.</p>
+      </div>
+      <span class="arrow">➜</span>
+    </a>
+
+  </section>
+
+  <button class="share" onclick="shareWebsite()">
+    🎁 SHARE KE SESAMA WIBU
+  </button>
+
+  <footer>
+    © 2026 WIBU KERAS<br>
+    二次元最高 — Bersama Kita Kuat
+  </footer>
+
+</main>
+
+<script>
+async function shareWebsite() {
+  const shareData = {
+    title: "WIBU KERAS",
+    text: "Yuk bergabung dengan komunitas WIBU KERAS!",
+    url: window.location.href
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else {
+      await navigator.clipboard.writeText(shareData.url);
+      alert("Link website berhasil disalin!");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("Silakan salin link website secara manual.");
+    }
+  }
+}
+</script>
+
 </body>
 </html>
