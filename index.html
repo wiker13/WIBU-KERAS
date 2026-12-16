@@ -16,15 +16,15 @@
 }
 
 :root {
-  --purple: #bd24ff;
+  --purple: #c52aff;
   --pink: #f044ff;
   --light: #e9aaff;
-  --bg: #08000e;
+  --bg: #09000f;
 }
 
 body {
   min-height: 100vh;
-  padding: 18px 10px;
+  padding: 20px 12px;
   font-family: Arial, sans-serif;
   color: white;
   background:
@@ -39,7 +39,7 @@ body {
   max-width: 680px;
   margin: auto;
   padding: 0 18px 30px;
-  border: 2px solid #c12aff;
+  border: 2px solid #b529ed;
   border-radius: 30px;
   background: rgba(13, 3, 22, .96);
   box-shadow:
@@ -49,70 +49,73 @@ body {
   overflow: hidden;
 }
 
-.hero,
-.section-title,
-.menu,
-.share,
-footer {
-  position: relative;
-  z-index: 1;
-}
-
 /* BANNER */
 
 .hero {
+  position: relative;
   text-align: center;
-  padding-bottom: 35px;
 }
 
 .hero-art {
   position: relative;
   width: calc(100% + 36px);
-  margin: 0 -18px;
+  margin-left: -18px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
-  background: #100019;
-  box-shadow: 0 0 20px #c32aff55;
+  isolation: isolate;
 }
 
-.hero-banner {
-  display: block;
+.banner-image {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: -2;
 }
 
-/* LOGO DI TENGAH BANNER */
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 55%,
+    rgba(13, 3, 22, .25) 75%,
+    #0d0316 100%
+  );
+  z-index: -1;
+}
+
+/* LOGO */
 
 .logo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(95px, 25vw, 155px);
-  aspect-ratio: 1 / 1;
+  width: clamp(115px, 29vw, 165px);
+  aspect-ratio: 1;
   border-radius: 50%;
-  border: 3px solid #ed3cff;
+  border: 4px solid #ed3cff;
   background:
-    url("assets/wibu-logo.jpg") center / cover no-repeat,
+    url("assets/wibu-logo.jpg?v=3") center / cover no-repeat,
     linear-gradient(135deg, #48105e, #a51b91);
   box-shadow:
     0 0 12px #e42bff,
-    0 0 30px #c323ff,
-    0 0 55px #a31cff88;
+    0 0 28px #c323ff,
+    0 0 50px #a31cff;
+  z-index: 2;
 }
 
 /* JUDUL */
 
 .hero h1 {
-  margin-top: 18px;
-  font-size: clamp(35px, 9vw, 55px);
+  margin-top: 20px;
+  font-size: clamp(35px, 8vw, 55px);
   font-weight: 900;
   font-style: italic;
   letter-spacing: -2px;
-  text-transform: uppercase;
   background: linear-gradient(
     100deg,
     #ff145d,
@@ -128,17 +131,17 @@ footer {
 .slogan {
   margin-top: 8px;
   color: #ed58ff;
-  font-size: 20px;
+  font-size: clamp(18px, 5vw, 23px);
   font-weight: bold;
   letter-spacing: 8px;
   text-shadow: 0 0 12px #d323ff;
 }
 
 .welcome {
-  margin: 22px auto 25px;
-  max-width: 500px;
+  margin: 35px auto 24px;
+  max-width: 550px;
   color: #e5c6f4;
-  font-size: 16px;
+  font-size: clamp(15px, 3.5vw, 19px);
   line-height: 1.8;
 }
 
@@ -149,16 +152,17 @@ footer {
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
+  margin-bottom: 45px;
 }
 
 .tag {
-  padding: 11px 19px;
+  padding: 12px 20px;
   border: 1px solid #bb27ef;
   border-radius: 30px;
   background: #290b3c;
   color: #f0b1ff;
   font-size: 15px;
-  box-shadow: 0 0 10px #a21bd966;
+  box-shadow: 0 0 12px #a21bd966;
 }
 
 /* JUDUL MENU */
@@ -167,9 +171,9 @@ footer {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 20px;
+  margin-bottom: 22px;
   color: #ee67ff;
-  font-size: 21px;
+  font-size: clamp(17px, 4vw, 23px);
   letter-spacing: 2px;
 }
 
@@ -177,7 +181,11 @@ footer {
   content: "";
   height: 2px;
   flex: 1;
-  background: linear-gradient(90deg, #c52aff, transparent);
+  background: linear-gradient(
+    90deg,
+    #c52aff,
+    transparent
+  );
 }
 
 /* MENU */
@@ -185,18 +193,17 @@ footer {
 .menu {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
 .card {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 17px;
+  gap: 18px;
   min-height: 125px;
-  padding: 16px 18px;
-  border: 2px solid #d02aff;
-  border-radius: 28px;
+  padding: 18px;
+  border: 2px solid #c32aff;
+  border-radius: 27px;
   background: linear-gradient(
     110deg,
     #210a35,
@@ -205,16 +212,15 @@ footer {
   text-decoration: none;
   color: white;
   box-shadow:
-    0 0 9px #ce2aff99,
-    0 0 20px #ce2aff33,
-    inset 0 0 12px #8c18ba22;
+    0 0 10px #ce2aff88,
+    inset 0 0 15px #8c18ba22;
   transition: .25s ease;
 }
 
 .card:hover {
   border-color: #ff55ff;
   box-shadow:
-    0 0 18px #e32cff,
+    0 0 20px #e32cff,
     inset 0 0 20px #b61bff44;
   transform: translateY(-3px);
 }
@@ -223,21 +229,23 @@ footer {
   transform: scale(.97);
 }
 
+/* ICON MENU */
+
 .icon {
-  width: 85px;
-  height: 85px;
+  width: 95px;
+  height: 95px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
   border: 2px solid #c02aff;
-  border-radius: 22px;
+  border-radius: 23px;
   background: linear-gradient(
     135deg,
     #32104f,
     #180a2b
   );
-  box-shadow: 0 0 13px #a91cff99;
-  font-size: 45px;
+  box-shadow: 0 0 14px #a91cff88;
+  font-size: 48px;
 }
 
 .info {
@@ -246,31 +254,31 @@ footer {
 }
 
 .info h3 {
-  margin-bottom: 8px;
-  font-size: 21px;
+  margin-bottom: 10px;
+  font-size: clamp(17px, 4vw, 23px);
 }
 
 .info p {
   color: #d5a8ec;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: clamp(13px, 3vw, 17px);
+  line-height: 1.6;
 }
 
 .arrow {
   flex-shrink: 0;
   color: #e33bff;
-  font-size: 40px;
+  font-size: 42px;
   font-weight: bold;
-  text-shadow: 0 0 14px #d31cff;
+  text-shadow: 0 0 15px #d31cff;
 }
 
 /* SHARE */
 
 .share {
   width: 100%;
-  margin-top: 35px;
-  padding: 20px 12px;
-  border: 2px solid #d02aff;
+  margin-top: 38px;
+  padding: 21px 12px;
+  border: 2px solid #b82be5;
   border-radius: 20px;
   background: linear-gradient(
     90deg,
@@ -279,13 +287,11 @@ footer {
     #20082f
   );
   color: #ff85ff;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: bold;
   text-align: center;
   cursor: pointer;
-  box-shadow:
-    0 0 12px #c128ff88,
-    0 0 25px #c128ff33;
+  box-shadow: 0 0 15px #c128ff66;
   transition: .2s;
 }
 
@@ -297,94 +303,100 @@ footer {
 /* FOOTER */
 
 footer {
-  margin-top: 30px;
+  margin-top: 32px;
   color: #b38cbd;
   text-align: center;
   font-size: 14px;
   line-height: 2;
 }
 
-/* DEKORASI */
+/* DEKORASI SAKURA */
 
-.container::before,
-.container::after {
+.decoration {
   position: absolute;
-  font-size: 95px;
-  opacity: .22;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.container::before {
-  content: "🌸";
-  top: 10px;
-  left: -30px;
-}
-
-.container::after {
-  content: "🌸";
   bottom: 5px;
-  right: -20px;
+  right: -12px;
+  font-size: 85px;
+  opacity: .18;
+  pointer-events: none;
 }
 
 /* RESPONSIVE HP */
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   body {
-    padding: 12px 7px;
+    padding: 14px 8px;
   }
 
   .container {
     padding: 0 12px 25px;
-    border-radius: 24px;
+    border-radius: 25px;
   }
 
   .hero-art {
     width: calc(100% + 24px);
-    margin: 0 -12px;
+    margin-left: -12px;
   }
 
   .hero h1 {
-    font-size: 35px;
-  }
-
-  .slogan {
-    font-size: 18px;
-    letter-spacing: 6px;
+    margin-top: 18px;
   }
 
   .welcome {
-    font-size: 14px;
+    margin-top: 30px;
+    margin-bottom: 22px;
+  }
+
+  .tags {
+    gap: 10px;
+    margin-bottom: 38px;
+  }
+
+  .tag {
+    padding: 11px 16px;
   }
 
   .card {
-    min-height: 105px;
-    padding: 12px;
-    gap: 12px;
-    border-radius: 23px;
+    min-height: 112px;
+    padding: 14px;
+    gap: 14px;
+    border-radius: 24px;
   }
 
   .icon {
-    width: 68px;
-    height: 68px;
-    font-size: 36px;
-    border-radius: 18px;
-  }
-
-  .info h3 {
-    font-size: 17px;
-  }
-
-  .info p {
-    font-size: 12px;
+    width: 82px;
+    height: 82px;
+    font-size: 40px;
+    border-radius: 20px;
   }
 
   .arrow {
+    font-size: 35px;
+  }
+
+  .menu {
+    gap: 19px;
+  }
+
+  .share {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 350px) {
+  .card {
+    gap: 10px;
+    padding: 11px;
+  }
+
+  .icon {
+    width: 65px;
+    height: 65px;
     font-size: 32px;
   }
 
-  .section-title {
-    font-size: 16px;
+  .arrow {
+    font-size: 27px;
   }
 }
 </style>
@@ -396,18 +408,14 @@ footer {
 
   <header class="hero">
 
-    <!-- BANNER UTUH -->
     <div class="hero-art">
-
       <img
-        class="hero-banner"
-        src="assets/wibu-banner.jpg"
-        alt="Banner komunitas Wibu Keras"
+        class="banner-image"
+        src="assets/wibu-banner.jpg?v=3"
+        alt="Wibu Keras Banner"
       >
 
-      <!-- LOGO TENGAH -->
       <div class="logo"></div>
-
     </div>
 
     <h1>WIBU KERAS</h1>
@@ -440,7 +448,10 @@ footer {
 
       <div class="info">
         <h3>Ruang Public</h3>
-        <p>Grup chat utama semua member. Ngobrol dan berbagi meme.</p>
+        <p>
+          Grup chat utama semua member.
+          Ngobrol dan berbagi meme.
+        </p>
       </div>
 
       <span class="arrow">➜</span>
@@ -496,6 +507,8 @@ footer {
     二次元最高 — Bersama Kita Kuat
   </footer>
 
+  <div class="decoration">🌸</div>
+
 </main>
 
 <script>
@@ -511,6 +524,7 @@ async function shareWebsite() {
 
     if (navigator.share) {
       await navigator.share(shareData);
+
     } else {
       await navigator.clipboard.writeText(
         shareData.url
