@@ -24,13 +24,13 @@
 
 body {
   min-height: 100vh;
-  padding: 20px 12px;
+  padding: 12px 8px;
   font-family: Arial, sans-serif;
   color: white;
   background:
-    radial-gradient(ellipse at top, #391052 0%, transparent 55%),
-    radial-gradient(ellipse at bottom, #4c0759 0%, transparent 55%),
-    var(--bg);
+    radial-gradient(ellipse at 10% 10%, #50106c 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 90%, #650b68 0%, transparent 45%),
+    #08000e;
   overflow-x: hidden;
 }
 
@@ -38,30 +38,30 @@ body {
   position: relative;
   max-width: 650px;
   margin: auto;
-  padding: 20px 18px 30px;
-  border: 2px solid #a91cdb;
-  border-radius: 28px;
-  background: rgba(13, 3, 22, .94);
+  padding: 17px 12px 28px;
+  border: 2px solid #b528ed;
+  border-radius: 25px;
+  background: rgba(10, 1, 17, .96);
   box-shadow:
-    0 0 15px #b526ff88,
-    inset 0 0 25px #9b19cf22;
+    0 0 15px #c026ff,
+    0 0 40px #8b20c955;
   overflow: hidden;
 }
 
-/* DEKORASI SAKURA */
+/* SAKURA */
 
 .container::before,
 .container::after {
   position: absolute;
-  font-size: 90px;
-  opacity: .23;
+  font-size: 85px;
+  opacity: .22;
   pointer-events: none;
   z-index: 0;
 }
 
 .container::before {
   content: "🌸";
-  top: 12px;
+  top: 10px;
   left: -25px;
 }
 
@@ -80,32 +80,40 @@ body {
 
 .hero {
   text-align: center;
-  padding-bottom: 30px;
+  padding-bottom: 27px;
 }
 
 .hero-art {
-  height: 225px;
-  margin: -20px -18px 0;
+  height: 260px;
+  margin: -17px -12px 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  background:
-    linear-gradient(to bottom, transparent 50%, #0d0316 100%),
-    url("assets/wibu-banner.jpg") center 35% / cover no-repeat,
-    radial-gradient(circle, #7214a2, #13001f);
   position: relative;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 55%,
+      #0a0112 100%
+    ),
+    url("assets/wibu-banner.jpg")
+    center 35% / cover no-repeat,
+    radial-gradient(circle, #7214a2, #13001f);
 }
 
 .logo {
-  width: 145px;
-  height: 145px;
-  display: grid;
-  place-items: center;
+  width: 125px;
+  height: 125px;
+  flex-shrink: 0;
   border-radius: 50%;
   border: 4px solid #ed3cff;
+
   background:
-    url("assets/wibu-logo.jpg") center / cover no-repeat,
+    url("assets/wibu-logo.jpg")
+    center / cover no-repeat,
     linear-gradient(135deg, #48105e, #a51b91);
+
   box-shadow:
     0 0 12px #e42bff,
     0 0 30px #c323ff,
@@ -119,27 +127,35 @@ body {
   font-style: italic;
   letter-spacing: -2px;
   text-transform: uppercase;
-  background: linear-gradient(100deg, #ff145d, #ff69e9, #ffffff);
+
+  background: linear-gradient(
+    100deg,
+    #ff145d,
+    #ff69e9,
+    #ffffff
+  );
+
   color: transparent;
   background-clip: text;
   -webkit-background-clip: text;
+
   filter: drop-shadow(0 0 10px #e51bff88);
 }
 
 .slogan {
-  margin-top: 5px;
+  margin-top: 8px;
   color: #ed58ff;
   font-size: 20px;
   font-weight: bold;
-  letter-spacing: 8px;
+  letter-spacing: 7px;
   text-shadow: 0 0 12px #d323ff;
 }
 
 .welcome {
-  margin: 22px auto 18px;
+  margin: 20px auto;
   max-width: 500px;
   color: #e5c6f4;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -151,24 +167,24 @@ body {
 }
 
 .tag {
-  padding: 10px 18px;
+  padding: 10px 17px;
   border: 1px solid #bb27ef;
   border-radius: 30px;
   background: #290b3c;
   color: #f0b1ff;
   font-size: 13px;
-  box-shadow: 0 0 8px #a21bd944;
+  box-shadow: 0 0 8px #a21bd966;
 }
 
-/* JUDUL MENU */
+/* MENU TITLE */
 
 .section-title {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 18px;
+  margin-bottom: 17px;
   color: #ee67ff;
-  font-size: 19px;
+  font-size: 17px;
   letter-spacing: 2px;
 }
 
@@ -179,36 +195,46 @@ body {
   background: linear-gradient(90deg, #c52aff, transparent);
 }
 
-/* MENU */
+/* COMMUNITY CARDS */
 
 .menu {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 15px;
 }
 
 .card {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 17px;
-  min-height: 105px;
-  padding: 14px 17px;
-  border: 2px solid #a51bd7;
-  border-radius: 23px;
-  background: linear-gradient(110deg, #210a35, #10051c);
+  gap: 12px;
+  min-height: 100px;
+  padding: 12px;
+
+  border: 2px solid #d12aff;
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(46, 8, 65, .95),
+      rgba(12, 3, 22, .98)
+    );
+
   text-decoration: none;
   color: white;
+
   box-shadow:
-    0 0 8px #ce2aff88,
-    inset 0 0 12px #8c18ba22;
+    0 0 9px #ce2aff99,
+    inset 0 0 15px #8c18ba33;
+
   transition: .25s ease;
 }
 
 .card:hover {
   border-color: #ff55ff;
   box-shadow:
-    0 0 15px #e32cff,
+    0 0 18px #e32cff,
     inset 0 0 20px #b61bff44;
   transform: translateY(-3px);
 }
@@ -218,16 +244,24 @@ body {
 }
 
 .icon {
-  width: 78px;
-  height: 78px;
+  width: 67px;
+  height: 67px;
   flex-shrink: 0;
+
   display: grid;
   place-items: center;
+
   border: 2px solid #c02aff;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #32104f, #180a2b);
-  box-shadow: 0 0 12px #a91cff88;
-  font-size: 42px;
+  border-radius: 17px;
+
+  background: linear-gradient(
+    135deg,
+    #32104f,
+    #180a2b
+  );
+
+  box-shadow: 0 0 12px #a91cff99;
+  font-size: 35px;
 }
 
 .info {
@@ -237,38 +271,52 @@ body {
 
 .info h3 {
   margin-bottom: 6px;
-  font-size: 20px;
+  font-size: 17px;
 }
 
 .info p {
   color: #d5a8ec;
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .arrow {
   flex-shrink: 0;
   color: #e33bff;
-  font-size: 38px;
+  font-size: 31px;
   font-weight: bold;
   text-shadow: 0 0 12px #d31cff;
 }
 
-/* SHARE */
+/* SHARE BUTTON */
 
 .share {
+  display: block;
   width: 100%;
-  margin-top: 30px;
-  padding: 18px 12px;
-  border: 2px solid #b82be5;
-  border-radius: 18px;
-  background: linear-gradient(90deg, #20082f, #3b104f, #20082f);
+  margin-top: 27px;
+  padding: 17px 10px;
+
+  border: 2px solid #d02aff;
+  border-radius: 17px;
+
+  background: linear-gradient(
+    90deg,
+    #20082f,
+    #48105d,
+    #20082f
+  );
+
   color: #ff85ff;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
   text-align: center;
+
   cursor: pointer;
-  box-shadow: 0 0 12px #c128ff66;
+
+  box-shadow:
+    0 0 12px #c128ff88,
+    inset 0 0 12px #c128ff33;
+
   transition: .2s;
 }
 
@@ -280,61 +328,56 @@ body {
 /* FOOTER */
 
 footer {
-  margin-top: 28px;
-  color: #b38cbd;
+  margin-top: 25px;
+  color: #c49bd5;
   text-align: center;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.9;
 }
 
-/* RESPONSIVE */
+/* TABLET AND DESKTOP */
 
-@media (max-width: 420px) {
+@media (min-width: 600px) {
   body {
-    padding: 12px 8px;
+    padding: 25px 14px;
   }
 
   .container {
-    padding: 17px 12px 25px;
-    border-radius: 23px;
+    padding: 25px 22px 32px;
   }
 
   .hero-art {
-    margin: -17px -12px 0;
-    height: 205px;
+    height: 300px;
+    margin: -25px -22px 0;
   }
 
   .logo {
-    width: 125px;
-    height: 125px;
+    width: 145px;
+    height: 145px;
   }
 
   .card {
-    min-height: 95px;
-    padding: 12px;
-    gap: 12px;
+    min-height: 108px;
+    padding: 15px 18px;
+    gap: 16px;
   }
 
   .icon {
-    width: 67px;
-    height: 67px;
-    font-size: 35px;
+    width: 78px;
+    height: 78px;
+    font-size: 42px;
   }
 
   .info h3 {
-    font-size: 17px;
+    font-size: 20px;
   }
 
   .info p {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .arrow {
-    font-size: 30px;
-  }
-
-  .section-title {
-    font-size: 16px;
+    font-size: 38px;
   }
 }
 </style>
@@ -347,7 +390,7 @@ footer {
   <header class="hero">
 
     <div class="hero-art">
-      <div class="logo">🌸</div>
+      <div class="logo"></div>
     </div>
 
     <h1>WIBU KERAS</h1>
@@ -375,41 +418,53 @@ footer {
 
     <a class="card"
        href="https://chat.whatsapp.com/KTSF6tm74Q4GftQAm6IwOf?s=cl&p=a&iam=2">
+
       <div class="icon">🌐</div>
+
       <div class="info">
         <h3>Ruang Public</h3>
         <p>Grup chat utama semua member. Ngobrol dan berbagi meme.</p>
       </div>
+
       <span class="arrow">➜</span>
     </a>
 
     <a class="card"
        href="https://chat.whatsapp.com/LxfAloSWFB116uIPBsmmCH?s=cl&p=a&iam=2">
+
       <div class="icon">🎣</div>
+
       <div class="info">
         <h3>Info Mancing</h3>
         <p>Informasi seputar wibufish.</p>
       </div>
+
       <span class="arrow">➜</span>
     </a>
 
     <a class="card"
        href="https://chat.whatsapp.com/BYA3lXUgFfo2jFjkxEjueF?s=cl&p=a&iam=2">
+
       <div class="icon">👑</div>
+
       <div class="info">
         <h3>Info Premium</h3>
         <p>Informasi premium khusus member clan.</p>
       </div>
+
       <span class="arrow">➜</span>
     </a>
 
     <a class="card"
        href="https://chat.whatsapp.com/FM9SbG3qdO5EeDPVN1VaNR?s=cl&p=a&iam=2">
+
       <div class="icon">🎮</div>
+
       <div class="info">
         <h3>Ruang Bot & Game</h3>
         <p>Bebas main bot, game, download video dll.</p>
       </div>
+
       <span class="arrow">➜</span>
     </a>
 
@@ -428,6 +483,7 @@ footer {
 
 <script>
 async function shareWebsite() {
+
   const shareData = {
     title: "WIBU KERAS",
     text: "Yuk bergabung dengan komunitas WIBU KERAS!",
@@ -435,16 +491,23 @@ async function shareWebsite() {
   };
 
   try {
+
     if (navigator.share) {
       await navigator.share(shareData);
     } else {
-      await navigator.clipboard.writeText(shareData.url);
+      await navigator.clipboard.writeText(
+        shareData.url
+      );
+
       alert("Link website berhasil disalin!");
     }
+
   } catch (error) {
+
     if (error.name !== "AbortError") {
       alert("Silakan salin link website secara manual.");
     }
+
   }
 }
 </script>
