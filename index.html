@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09000f">
-<meta name="description" content="Website resmi komunitas clan WIBU KERAS.">
-<title>WIBU KERAS — Official Community</title>
+<meta name="theme-color" content="#080000">
+<meta name="description" content="WIBU KERAS Official Community">
+<title>WIBU KERAS — Black Lotus</title>
 
 <style>
 * {
@@ -16,132 +16,130 @@
 }
 
 :root {
-  --purple: #c52aff;
-  --pink: #f044ff;
-  --light: #e9aaff;
-  --bg: #09000f;
+  --red: #ff0033;
+  --pink: #ff1744;
+  --dark: #080000;
+  --card: #160308;
 }
 
 body {
   min-height: 100vh;
-  padding: 20px 12px;
+  padding: 18px 10px;
   font-family: Arial, sans-serif;
   color: white;
   background:
-    radial-gradient(ellipse at top, #391052 0%, transparent 55%),
-    radial-gradient(ellipse at bottom, #4c0759 0%, transparent 55%),
-    var(--bg);
-  overflow-x: hidden;
+    radial-gradient(ellipse at top, #35000c, transparent 55%),
+    radial-gradient(ellipse at bottom, #280008, transparent 55%),
+    #050505;
 }
 
 .container {
-  position: relative;
-  max-width: 680px;
+  max-width: 650px;
   margin: auto;
-  padding: 0 18px 30px;
-  border: 2px solid #b529ed;
-  border-radius: 30px;
-  background: rgba(13, 3, 22, .96);
+  padding: 18px;
+  border: 2px solid var(--red);
+  border-radius: 27px;
+  background: rgba(8, 2, 4, .96);
   box-shadow:
-    0 0 15px #b526ff88,
-    0 0 35px #b526ff44,
-    inset 0 0 25px #9b19cf22;
+    0 0 12px var(--red),
+    inset 0 0 25px #ff003311;
+  animation: borderGlow 5s ease-in-out infinite alternate;
   overflow: hidden;
 }
 
-/* BANNER */
+@keyframes borderGlow {
+  0% {
+    border-color: #650014;
+    box-shadow: 0 0 8px #650014;
+  }
+  50% {
+    border-color: #ff0033;
+    box-shadow: 0 0 22px #ff003388;
+  }
+  100% {
+    border-color: #b00025;
+    box-shadow: 0 0 35px #ff003355;
+  }
+}
+
+/* HEADER */
 
 .hero {
-  position: relative;
   text-align: center;
 }
 
 .hero-art {
-  position: relative;
-  width: calc(100% + 36px);
-  margin-left: -18px;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
+  height: 230px;
+  margin: -18px -18px 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  isolation: isolate;
+  position: relative;
+  background:
+    linear-gradient(to bottom, transparent 65%, #080204 100%),
+    url("assets/wibu-banner.jpg") center / cover no-repeat;
 }
-
-.banner-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  z-index: -2;
-}
-
-.hero-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    transparent 55%,
-    rgba(13, 3, 22, .25) 75%,
-    #0d0316 100%
-  );
-  z-index: -1;
-}
-
-/* LOGO */
 
 .logo {
-  width: clamp(115px, 29vw, 165px);
-  aspect-ratio: 1;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
-  border: 4px solid #ed3cff;
+  border: 3px solid #ff1744;
   background:
-    url("assets/wibu-logo.jpg?v=3") center / cover no-repeat,
-    linear-gradient(135deg, #48105e, #a51b91);
+    url("assets/wibu-logo.jpg") center / cover no-repeat;
   box-shadow:
-    0 0 12px #e42bff,
-    0 0 28px #c323ff,
-    0 0 50px #a31cff;
-  z-index: 2;
+    0 0 15px #ff0033,
+    0 0 35px #ff003399;
+  animation: logoGlow 4s infinite alternate;
 }
 
-/* JUDUL */
+@keyframes logoGlow {
+  from {
+    box-shadow: 0 0 10px #8b001c;
+  }
+  to {
+    box-shadow: 0 0 30px #ff0033,
+                0 0 50px #a00022;
+  }
+}
 
-.hero h1 {
-  margin-top: 20px;
-  font-size: clamp(35px, 8vw, 55px);
-  font-weight: 900;
+h1 {
+  margin-top: 12px;
+  font-size: clamp(35px, 9vw, 52px);
   font-style: italic;
+  font-weight: 900;
   letter-spacing: -2px;
   background: linear-gradient(
-    100deg,
-    #ff145d,
-    #ff69e9,
-    #ffffff
+    90deg,
+    #a00022,
+    #ff1744,
+    #ffffff,
+    #ff1744
   );
+  background-size: 200%;
   color: transparent;
   background-clip: text;
   -webkit-background-clip: text;
-  filter: drop-shadow(0 0 10px #e51bff88);
+  animation: textGlow 5s linear infinite;
+}
+
+@keyframes textGlow {
+  to { background-position: 200% center; }
 }
 
 .slogan {
-  margin-top: 8px;
-  color: #ed58ff;
-  font-size: clamp(18px, 5vw, 23px);
-  font-weight: bold;
+  margin-top: 10px;
+  color: #ff3155;
+  font-size: 20px;
   letter-spacing: 8px;
-  text-shadow: 0 0 12px #d323ff;
+  text-shadow: 0 0 15px red;
 }
 
 .welcome {
-  margin: 35px auto 24px;
-  max-width: 550px;
-  color: #e5c6f4;
-  font-size: clamp(15px, 3.5vw, 19px);
+  margin: 25px auto;
+  max-width: 500px;
+  color: #d6c4c8;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -151,101 +149,95 @@ body {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 45px;
+  gap: 10px;
+  margin: 25px 0 35px;
 }
 
 .tag {
-  padding: 12px 20px;
-  border: 1px solid #bb27ef;
+  padding: 11px 18px;
+  border: 1px solid #b00028;
   border-radius: 30px;
-  background: #290b3c;
-  color: #f0b1ff;
-  font-size: 15px;
-  box-shadow: 0 0 12px #a21bd966;
+  background: #180308;
+  color: #ff9aaa;
+  box-shadow: 0 0 10px #ff003322;
 }
 
-/* JUDUL MENU */
+/* MENU TITLE */
 
 .section-title {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 22px;
-  color: #ee67ff;
-  font-size: clamp(17px, 4vw, 23px);
+  margin-bottom: 20px;
+  color: #ff3155;
+  font-size: 19px;
   letter-spacing: 2px;
 }
 
 .section-title::after {
   content: "";
-  height: 2px;
   flex: 1;
+  height: 2px;
   background: linear-gradient(
     90deg,
-    #c52aff,
+    #ff0033,
     transparent
   );
 }
 
-/* MENU */
+/* MENU CARD */
 
 .menu {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 17px;
 }
 
 .card {
   display: flex;
   align-items: center;
-  gap: 18px;
-  min-height: 125px;
-  padding: 18px;
-  border: 2px solid #c32aff;
-  border-radius: 27px;
+  gap: 15px;
+  min-height: 105px;
+  padding: 15px;
+  border: 2px solid #9b0024;
+  border-radius: 23px;
   background: linear-gradient(
     110deg,
-    #210a35,
-    #10051c
+    #1b050b,
+    #090204
   );
-  text-decoration: none;
   color: white;
-  box-shadow:
-    0 0 10px #ce2aff88,
-    inset 0 0 15px #8c18ba22;
-  transition: .25s ease;
+  text-decoration: none;
+  box-shadow: 0 0 10px #ff003344;
+  transition: .3s;
+  animation: cardGlow 5s infinite alternate;
+}
+
+@keyframes cardGlow {
+  from { border-color: #600018; }
+  to { border-color: #ff1744; }
 }
 
 .card:hover {
-  border-color: #ff55ff;
-  box-shadow:
-    0 0 20px #e32cff,
-    inset 0 0 20px #b61bff44;
   transform: translateY(-3px);
+  box-shadow: 0 0 20px #ff0033;
 }
 
 .card:active {
   transform: scale(.97);
 }
 
-/* ICON MENU */
-
 .icon {
-  width: 95px;
-  height: 95px;
+  width: 72px;
+  height: 72px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border: 2px solid #c02aff;
-  border-radius: 23px;
-  background: linear-gradient(
-    135deg,
-    #32104f,
-    #180a2b
-  );
-  box-shadow: 0 0 14px #a91cff88;
-  font-size: 48px;
+  border: 2px solid #d00030;
+  border-radius: 18px;
+  background: #21040c;
+  font-size: 37px;
+  box-shadow: 0 0 12px #ff003344;
 }
 
 .info {
@@ -254,145 +246,130 @@ body {
 }
 
 .info h3 {
-  margin-bottom: 10px;
-  font-size: clamp(17px, 4vw, 23px);
+  margin-bottom: 8px;
+  font-size: 18px;
 }
 
 .info p {
-  color: #d5a8ec;
-  font-size: clamp(13px, 3vw, 17px);
-  line-height: 1.6;
+  color: #c9aab2;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .arrow {
-  flex-shrink: 0;
-  color: #e33bff;
-  font-size: 42px;
+  color: #ff1744;
+  font-size: 34px;
   font-weight: bold;
-  text-shadow: 0 0 15px #d31cff;
+  text-shadow: 0 0 12px red;
+}
+
+/* PREMIUM */
+
+.premium-info {
+  display: none;
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid #ff1744;
+  border-radius: 18px;
+  background: #170309;
+  text-align: center;
+  box-shadow: 0 0 15px #ff003344;
+}
+
+.premium-info.show {
+  display: block;
+}
+
+.premium-info h3 {
+  color: #ff3155;
+  margin-bottom: 12px;
+}
+
+.premium-info p {
+  color: #d6c4c8;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.premium-info strong {
+  color: #ff3155;
+  font-size: 25px;
+}
+
+.close-btn {
+  margin-top: 15px;
+  padding: 10px 22px;
+  border: 1px solid #ff1744;
+  border-radius: 10px;
+  background: #35000c;
+  color: white;
+  cursor: pointer;
 }
 
 /* SHARE */
 
 .share {
   width: 100%;
-  margin-top: 38px;
-  padding: 21px 12px;
-  border: 2px solid #b82be5;
-  border-radius: 20px;
+  margin-top: 30px;
+  padding: 18px;
+  border: 2px solid #d00030;
+  border-radius: 17px;
   background: linear-gradient(
     90deg,
-    #20082f,
-    #3b104f,
-    #20082f
+    #20030a,
+    #39000e,
+    #20030a
   );
-  color: #ff85ff;
-  font-size: 18px;
+  color: #ff8298;
+  font-size: 16px;
   font-weight: bold;
-  text-align: center;
   cursor: pointer;
-  box-shadow: 0 0 15px #c128ff66;
-  transition: .2s;
-}
-
-.share:active {
-  transform: scale(.97);
-  background: #53136c;
+  box-shadow: 0 0 15px #ff003344;
 }
 
 /* FOOTER */
 
 footer {
-  margin-top: 32px;
-  color: #b38cbd;
+  margin-top: 28px;
+  padding-bottom: 15px;
+  color: #987c83;
   text-align: center;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 2;
 }
 
-/* DEKORASI SAKURA */
-
-.decoration {
-  position: absolute;
-  bottom: 5px;
-  right: -12px;
-  font-size: 85px;
-  opacity: .18;
-  pointer-events: none;
-}
-
-/* RESPONSIVE HP */
-
-@media (max-width: 480px) {
-  body {
-    padding: 14px 8px;
-  }
-
+@media (max-width: 420px) {
   .container {
-    padding: 0 12px 25px;
-    border-radius: 25px;
+    padding: 13px;
   }
 
   .hero-art {
-    width: calc(100% + 24px);
-    margin-left: -12px;
+    height: 205px;
+    margin: -13px -13px 0;
   }
 
-  .hero h1 {
-    margin-top: 18px;
-  }
-
-  .welcome {
-    margin-top: 30px;
-    margin-bottom: 22px;
-  }
-
-  .tags {
-    gap: 10px;
-    margin-bottom: 38px;
-  }
-
-  .tag {
-    padding: 11px 16px;
+  .logo {
+    width: 120px;
+    height: 120px;
   }
 
   .card {
-    min-height: 112px;
-    padding: 14px;
-    gap: 14px;
-    border-radius: 24px;
+    gap: 11px;
+    padding: 12px;
   }
 
   .icon {
-    width: 82px;
-    height: 82px;
-    font-size: 40px;
-    border-radius: 20px;
+    width: 62px;
+    height: 62px;
+    font-size: 32px;
   }
 
-  .arrow {
-    font-size: 35px;
-  }
-
-  .menu {
-    gap: 19px;
-  }
-
-  .share {
+  .info h3 {
     font-size: 16px;
   }
-}
 
-@media (max-width: 350px) {
-  .card {
-    gap: 10px;
-    padding: 11px;
-  }
-
-  .icon {
-    width: 65px;
-    height: 65px;
-    font-size: 32px;
+  .info p {
+    font-size: 12px;
   }
 
   .arrow {
@@ -406,139 +383,144 @@ footer {
 
 <main class="container">
 
-  <header class="hero">
+<header class="hero">
 
-    <div class="hero-art">
-      <img
-        class="banner-image"
-        src="assets/wibu-banner.jpg?v=3"
-        alt="Wibu Keras Banner"
-      >
+  <div class="hero-art">
+    <div class="logo"></div>
+  </div>
 
-      <div class="logo"></div>
-    </div>
+  <h1>WIBU KERAS</h1>
 
-    <h1>WIBU KERAS</h1>
+  <div class="slogan">二次元最高</div>
 
-    <div class="slogan">二次元最高</div>
+  <p class="welcome">
+    Selamat datang di komunitas clan Wibu Keras.
+    Bersatu, berkembang, dan menjadi yang terkuat!
+  </p>
 
-    <p class="welcome">
-      Selamat datang di komunitas clan Wibu Keras.
-      Bersatu, berkembang, dan menjadi yang terkuat!
-    </p>
+  <div class="tags">
+    <span class="tag">⚔️ Anime</span>
+    <span class="tag">🎮 Game</span>
+    <span class="tag">🎀 Otaku</span>
+  </div>
 
-    <div class="tags">
-      <span class="tag">⚔️ Anime</span>
-      <span class="tag">🎮 Game</span>
-      <span class="tag">🎀 Otaku</span>
-    </div>
+</header>
 
-  </header>
+<h2 class="section-title">
+  ✦ MENU KOMUNITAS
+</h2>
 
-  <h2 class="section-title">
-    ✦ MENU KOMUNITAS
-  </h2>
+<section class="menu">
 
-  <section class="menu">
+<a class="card"
+href="https://chat.whatsapp.com/KTSF6tm74Q4GftQAm6IwOf?s=cl&p=a&iam=2">
+  <div class="icon">🌐</div>
+  <div class="info">
+    <h3>Ruang Public</h3>
+    <p>Grup chat utama semua member. Ngobrol dan berbagi meme.</p>
+  </div>
+  <span class="arrow">➜</span>
+</a>
 
-    <a class="card"
-       href="https://chat.whatsapp.com/KTSF6tm74Q4GftQAm6IwOf?s=cl&p=a&iam=2">
+<a class="card"
+href="https://chat.whatsapp.com/LxfAloSWFB116uIPBsmmCH?s=cl&p=a&iam=2">
+  <div class="icon">🎣</div>
+  <div class="info">
+    <h3>Info Mancing</h3>
+    <p>Informasi seputar wibufish.</p>
+  </div>
+  <span class="arrow">➜</span>
+</a>
 
-      <div class="icon">🌐</div>
+<a class="card"
+href="javascript:void(0)"
+onclick="togglePremium()">
+  <div class="icon">👑</div>
+  <div class="info">
+    <h3>Info Premium</h3>
+    <p>Khusus member dengan total donasi minimal 50K.</p>
+  </div>
+  <span class="arrow">➜</span>
+</a>
 
-      <div class="info">
-        <h3>Ruang Public</h3>
-        <p>
-          Grup chat utama semua member.
-          Ngobrol dan berbagi meme.
-        </p>
-      </div>
+<a class="card"
+href="https://chat.whatsapp.com/FM9SbG3qdO5EeDPVN1VaNR?s=cl&p=a&iam=2">
+  <div class="icon">🎮</div>
+  <div class="info">
+    <h3>Ruang Bot & Game</h3>
+    <p>Bebas main bot, game, download video dll.</p>
+  </div>
+  <span class="arrow">➜</span>
+</a>
 
-      <span class="arrow">➜</span>
-    </a>
+</section>
 
-    <a class="card"
-       href="https://chat.whatsapp.com/LxfAloSWFB116uIPBsmmCH?s=cl&p=a&iam=2">
+<div class="premium-info" id="premiumInfo">
+  <h3>👑 AKSES INFO PREMIUM</h3>
 
-      <div class="icon">🎣</div>
+  <p>
+    Grup ini khusus untuk member WIBU KERAS
+    dengan total donasi minimal:
+  </p>
 
-      <div class="info">
-        <h3>Info Mancing</h3>
-        <p>Informasi seputar wibufish.</p>
-      </div>
+  <br>
 
-      <span class="arrow">➜</span>
-    </a>
+  <strong>50.000+</strong>
 
-    <a class="card"
-       href="https://chat.whatsapp.com/BYA3lXUgFfo2jFjkxEjueF?s=cl&p=a&iam=2">
+  <br><br>
 
-      <div class="icon">👑</div>
+  <p>
+    Silakan hubungi admin untuk verifikasi
+    total donasi sebelum mendapatkan akses.
+  </p>
 
-      <div class="info">
-        <h3>Info Premium</h3>
-        <p>Informasi premium khusus member clan.</p>
-      </div>
-
-      <span class="arrow">➜</span>
-    </a>
-
-    <a class="card"
-       href="https://chat.whatsapp.com/CwCFCjdXjmXK7iAMwskp1m?s=cl&p=a&iam=2">
-
-      <div class="icon">🎮</div>
-
-      <div class="info">
-        <h3>Ruang Bot & Game</h3>
-        <p>Bebas main bot, game, download video dll.</p>
-      </div>
-
-      <span class="arrow">➜</span>
-    </a>
-
-  </section>
-
-  <button class="share" onclick="shareWebsite()">
-    🎁 SHARE KE SESAMA WIBU
+  <button class="close-btn" onclick="togglePremium()">
+    TUTUP
   </button>
+</div>
 
-  <footer>
-    © 2026 WIBU KERAS<br>
-    二次元最高 — Bersama Kita Kuat
-  </footer>
+<button class="share" onclick="shareWebsite()">
+  🎁 SHARE KE SESAMA WIBU
+</button>
 
-  <div class="decoration">🌸</div>
+<footer>
+  © 2026 WIBU KERAS<br>
+  二次元最高 — BLACK LOTUS
+</footer>
 
 </main>
 
 <script>
-async function shareWebsite() {
+function togglePremium() {
+  const panel = document.getElementById("premiumInfo");
+  panel.classList.toggle("show");
 
-  const shareData = {
+  if (panel.classList.contains("show")) {
+    panel.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+  }
+}
+
+async function shareWebsite() {
+  const data = {
     title: "WIBU KERAS",
     text: "Yuk bergabung dengan komunitas WIBU KERAS!",
     url: window.location.href
   };
 
   try {
-
     if (navigator.share) {
-      await navigator.share(shareData);
-
+      await navigator.share(data);
     } else {
-      await navigator.clipboard.writeText(
-        shareData.url
-      );
-
-      alert("Link website berhasil disalin!");
+      await navigator.clipboard.writeText(data.url);
+      alert("Link berhasil disalin!");
     }
-
   } catch (error) {
-
     if (error.name !== "AbortError") {
       alert("Silakan salin link website secara manual.");
     }
-
   }
 }
 </script>
