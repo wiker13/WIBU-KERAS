@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -10,9 +9,9 @@
 
 <style>
 
-/* =========================================
+/* =================================
    1. COLOR SYSTEM
-========================================= */
+================================= */
 
 :root {
   --red: #ff1744;
@@ -21,14 +20,10 @@
 
   --background: #080205;
   --card: #16050a;
-  --card-light: #21070e;
 
   --white: #ffffff;
   --pink: #ff9aaa;
   --muted: #cbaab3;
-
-  --border: rgba(255,23,68,.65);
-  --glow: rgba(255,0,60,.18);
 }
 
 * {
@@ -51,7 +46,7 @@ body {
 
   background:
     radial-gradient(
-      ellipse at 50% 5%,
+      ellipse at 50% 0%,
       rgba(150,0,40,.28),
       transparent 48%
     ),
@@ -96,11 +91,6 @@ body::before {
       rgba(255,0,50,.08),
       transparent 25%
     ),
-    radial-gradient(
-      circle at 50% 90%,
-      rgba(150,0,40,.10),
-      transparent 30%
-    ),
     repeating-linear-gradient(
       135deg,
       transparent 0px,
@@ -112,10 +102,8 @@ body::before {
 
 body::after {
   content: "✿";
-
   position: fixed;
   z-index: -1;
-
   top: 12%;
   right: -35px;
 
@@ -126,9 +114,9 @@ body::after {
 }
 
 
-/* =========================================
+/* =================================
    2. MAIN CONTAINER
-========================================= */
+================================= */
 
 .container {
   position: relative;
@@ -148,11 +136,6 @@ body::after {
       ellipse at 50% 0%,
       rgba(100,0,30,.17),
       transparent 48%
-    ),
-    radial-gradient(
-      ellipse at 100% 55%,
-      rgba(90,0,30,.10),
-      transparent 40%
     ),
     linear-gradient(
       160deg,
@@ -200,73 +183,108 @@ body::after {
 }
 
 
-/* =========================================
+/* =================================
    3. HERO BANNER
-========================================= */
+   FULL IMAGE + BACKGROUND BLENDING
+================================= */
 
 .hero {
+  width: 100%;
   text-align: center;
 }
+
+/* Banner wrapper */
 
 .hero-art {
   position: relative;
 
   width: calc(100% + 34px);
-  height: 285px;
-
   margin: 0 -17px;
 
   overflow: hidden;
   line-height: 0;
 
-  background: #100208;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #31000e,
+      #100208 75%
+    );
 
-  border-bottom: 1px solid rgba(255,23,68,.35);
-
-  box-shadow:
-    0 8px 25px rgba(255,0,50,.12);
+  isolation: isolate;
 }
+
+/* Main image */
 
 .banner-image {
   display: block;
 
   width: 100%;
-  height: 100%;
+  height: auto;
 
-  object-fit: cover;
-  object-position: center center;
+  object-fit: contain;
+  object-position: center;
 
-  -webkit-mask-image: none;
-  mask-image: none;
+  /*
+    Blend bagian atas dan bawah
+    tanpa memotong gambar.
+  */
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 5%,
+    black 76%,
+    rgba(0,0,0,.85) 85%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 5%,
+    black 76%,
+    rgba(0,0,0,.85) 85%,
+    transparent 100%
+  );
 }
 
-/* BANNER BOTTOM BLENDING */
+/* Side blending */
 
-.hero-art::after {
+.hero-art::before {
   content: "";
 
   position: absolute;
-  bottom: 0;
-  left: 0;
+  inset: 0;
 
-  width: 100%;
-  height: 45px;
-
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    #090205
-  );
-
+  z-index: 2;
   pointer-events: none;
+
+  background:
+    linear-gradient(
+      to right,
+      #100309 0%,
+      transparent 9%,
+      transparent 91%,
+      #100309 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 65%,
+      rgba(8,2,5,.35) 82%,
+      #080205 100%
+    );
 }
 
-/* WELCOME */
+/* Welcome text */
 
 .welcome {
+  position: relative;
+  z-index: 3;
+
   max-width: 530px;
 
-  margin: 25px auto 30px;
+  margin: 15px auto 30px;
 
   color: #e0cbd0;
 
@@ -277,9 +295,9 @@ body::after {
 }
 
 
-/* =========================================
+/* =================================
    4. MEMBER ANNOUNCEMENT
-========================================= */
+================================= */
 
 .member-notice {
   margin-bottom: 38px;
@@ -322,16 +340,15 @@ body::after {
 }
 
 
-/* =========================================
+/* =================================
    5. SECTION TITLE
-========================================= */
+================================= */
 
 .section-title {
   display: flex;
   align-items: center;
 
   gap: 12px;
-
   margin-bottom: 22px;
 
   color: var(--red);
@@ -354,14 +371,13 @@ body::after {
 }
 
 
-/* =========================================
+/* =================================
    6. COMMUNITY MENU
-========================================= */
+================================= */
 
 .menu {
   display: flex;
   flex-direction: column;
-
   gap: 17px;
 }
 
@@ -404,7 +420,6 @@ body::after {
 
 .card:hover {
   transform: translateY(-3px);
-
   border-color: var(--red);
 
   box-shadow:
@@ -415,8 +430,7 @@ body::after {
   transform: scale(.98);
 }
 
-
-/* MENU ICON */
+/* ICON */
 
 .icon {
   width: 75px;
@@ -441,7 +455,6 @@ body::after {
   box-shadow:
     0 0 12px rgba(255,0,60,.17);
 }
-
 
 /* MENU INFORMATION */
 
@@ -479,23 +492,21 @@ body::after {
   line-height: 1.7;
 }
 
-
 /* ARROW */
 
 .arrow {
   flex-shrink: 0;
 
   color: var(--red);
-
   font-size: 34px;
 
   text-shadow: 0 0 12px var(--red);
 }
 
 
-/* =========================================
+/* =================================
    7. PREMIUM LOCKED
-========================================= */
+================================= */
 
 .premium-locked {
   border-color: #a90029;
@@ -531,9 +542,9 @@ body::after {
 }
 
 
-/* =========================================
+/* =================================
    8. PREMIUM PANEL
-========================================= */
+================================= */
 
 .premium-info {
   display: none;
@@ -585,7 +596,6 @@ body::after {
   margin: 15px 0;
 
   color: #ff1744;
-
   font-size: 30px;
 
   text-shadow: 0 0 15px red;
@@ -639,9 +649,9 @@ body::after {
 }
 
 
-/* =========================================
+/* =================================
    9. COMMUNITY NOTICE
-========================================= */
+================================= */
 
 .community-notice {
   margin-top: 32px;
@@ -670,7 +680,6 @@ body::after {
   margin-bottom: 14px;
 
   color: var(--red-light);
-
   font-size: 17px;
 }
 
@@ -693,9 +702,9 @@ body::after {
 }
 
 
-/* =========================================
+/* =================================
    10. SHARE BUTTON
-========================================= */
+================================= */
 
 .share {
   width: 100%;
@@ -721,7 +730,7 @@ body::after {
   cursor: pointer;
 
   box-shadow:
-    0 0 15px var(--glow);
+    0 0 15px rgba(255,0,60,.18);
 
   transition: .2s ease;
 }
@@ -734,9 +743,9 @@ body::after {
 }
 
 
-/* =========================================
+/* =================================
    11. FOOTER
-========================================= */
+================================= */
 
 footer {
   margin-top: 30px;
@@ -750,9 +759,9 @@ footer {
 }
 
 
-/* =========================================
+/* =================================
    12. RESPONSIVE MOBILE
-========================================= */
+================================= */
 
 @media (max-width: 420px) {
 
@@ -766,17 +775,17 @@ footer {
 
   .hero-art {
     width: calc(100% + 24px);
-    height: 230px;
     margin: 0 -12px;
   }
 
   .banner-image {
-    object-position: center center;
+    width: 100%;
+    height: auto;
   }
 
   .welcome {
     font-size: 14px;
-    margin: 22px auto 26px;
+    margin: 12px auto 26px;
   }
 
   .member-notice {
@@ -789,7 +798,6 @@ footer {
 
   .card {
     min-height: 110px;
-
     gap: 11px;
     padding: 13px 10px;
   }
@@ -797,7 +805,6 @@ footer {
   .icon {
     width: 62px;
     height: 62px;
-
     font-size: 30px;
   }
 
@@ -820,9 +827,9 @@ footer {
 }
 
 
-/* =========================================
+/* =================================
    13. ACCESSIBILITY
-========================================= */
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -844,9 +851,9 @@ footer {
 <main class="container">
 
 
-<!-- =========================================
+<!-- =================================
      BANNER
-========================================= -->
+================================= -->
 
 <header class="hero">
 
@@ -856,21 +863,22 @@ footer {
       class="banner-image"
       src="assets/wibu-banner.png"
       alt="WIBU KERAS Official Banner"
+      fetchpriority="high"
     >
 
   </div>
 
   <p class="welcome">
     Selamat datang di komunitas clan Wibu Keras.
-    Bersatu, Berkembang, dan menjadi yang Terkuat!
+    Bersatu, berkembang, dan menjadi yang terkuat!
   </p>
 
 </header>
 
 
-<!-- =========================================
+<!-- =================================
      MEMBER NOTICE
-========================================= -->
+================================= -->
 
 <section class="member-notice">
 
@@ -887,7 +895,7 @@ footer {
     Pastikan nickname dan ID yang dicantumkan
     benar dan sesuai dengan akun WIBUKU agar
     pengurus mudah mengenali, mendata, serta
-    mengelola seluruh anggota Clan.
+    mengelola seluruh anggota klan.
 
     <br><br>
 
@@ -900,9 +908,9 @@ footer {
 </section>
 
 
-<!-- =========================================
+<!-- =================================
      COMMUNITY MENU
-========================================= -->
+================================= -->
 
 <h2 class="section-title">
   ✦ MENU KOMUNITAS
@@ -1046,9 +1054,9 @@ footer {
 </section>
 
 
-<!-- =========================================
+<!-- =================================
      PREMIUM PANEL
-========================================= -->
+================================= -->
 
 <div
   class="premium-info"
@@ -1095,9 +1103,9 @@ footer {
 </div>
 
 
-<!-- =========================================
+<!-- =================================
      GENERAL NOTICE
-========================================= -->
+================================= -->
 
 <section class="community-notice">
 
@@ -1132,9 +1140,9 @@ footer {
 </section>
 
 
-<!-- =========================================
+<!-- =================================
      SHARE WEBSITE
-========================================= -->
+================================= -->
 
 <button
   class="share"
@@ -1144,9 +1152,9 @@ footer {
 </button>
 
 
-<!-- =========================================
+<!-- =================================
      FOOTER
-========================================= -->
+================================= -->
 
 <footer>
 
@@ -1159,9 +1167,9 @@ footer {
 </main>
 
 
-<!-- =========================================
+<!-- =================================
      JAVASCRIPT
-========================================= -->
+================================= -->
 
 <script>
 
