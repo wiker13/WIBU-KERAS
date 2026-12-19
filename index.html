@@ -9,14 +9,26 @@
 <title>WIBU KERAS — Official Community</title>
 
 <style>
+
+/* =================================
+   1. WARNA DAN PENGATURAN DASAR
+================================= */
+
 :root {
   --red: #ff1744;
-  --red-dark: #a90029;
-  --bg: #080205;
-  --card: #19050b;
+  --red-light: #ff6685;
+  --red-dark: #850020;
+
+  --background: #080205;
+  --card: #16050a;
+  --card-light: #21070e;
+
+  --white: #ffffff;
   --pink: #ff9aaa;
   --muted: #cbaab3;
-  --glow: rgba(255, 0, 60, .35);
+
+  --border: rgba(255, 23, 68, .65);
+  --glow: rgba(255, 0, 60, .18);
 }
 
 * {
@@ -31,25 +43,25 @@ html {
 
 body {
   min-height: 100vh;
-  padding: 15px 9px;
+  padding: 15px 9px 30px;
   overflow-x: hidden;
+
   font-family: Arial, sans-serif;
-  color: white;
+  color: var(--white);
+
   background:
-    radial-gradient(ellipse at 10% 8%,
-      rgba(110, 0, 30, .28), transparent 38%),
-    radial-gradient(ellipse at 90% 45%,
-      rgba(100, 0, 30, .20), transparent 40%),
-    radial-gradient(ellipse at 50% 100%,
-      rgba(130, 0, 35, .18), transparent 45%),
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(95, 0, 25, .20),
+      transparent 55%
+    ),
     #080205;
-  background-size: 180% 180%;
-  animation: backgroundMove 20s ease-in-out infinite;
+
   position: relative;
   isolation: isolate;
 }
 
-/* BACKGROUND ATMOSFER */
+/* ORNAMEN BACKGROUND STATIS */
 
 body::before {
   content: "";
@@ -57,91 +69,88 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+
   background:
-    radial-gradient(circle at 12% 25%,
-      rgba(255, 0, 55, .12), transparent 25%),
-    radial-gradient(circle at 88% 65%,
-      rgba(190, 0, 45, .12), transparent 27%),
-    linear-gradient(
-      120deg,
-      transparent 35%,
-      rgba(255, 0, 50, .025),
-      transparent 70%
+    radial-gradient(
+      circle at 5% 25%,
+      rgba(255, 0, 55, .045),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 95% 65%,
+      rgba(190, 0, 45, .045),
+      transparent 27%
     );
-  animation: atmosphere 10s ease-in-out infinite alternate;
 }
 
 body::after {
   content: "✿";
   position: fixed;
   z-index: -1;
-  top: 12%;
+  top: 15%;
   right: -35px;
-  color: rgba(255, 30, 70, .07);
+
+  color: rgba(255, 30, 70, .045);
   font-size: 190px;
+
   pointer-events: none;
-  animation: flowerFloat 14s ease-in-out infinite alternate;
 }
 
-@keyframes backgroundMove {
-  0%, 100% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-}
-
-@keyframes atmosphere {
-  from { opacity: .4; }
-  to { opacity: 1; }
-}
-
-@keyframes flowerFloat {
-  from { transform: translateY(-10px) rotate(-15deg); }
-  to { transform: translateY(35px) rotate(18deg); }
-}
-
-/* MAIN CONTAINER */
+/* =================================
+   2. CONTAINER UTAMA
+================================= */
 
 .container {
   position: relative;
   isolation: isolate;
+
   width: 100%;
   max-width: 650px;
+
   margin: auto;
   padding: 0 17px 28px;
-  border: 2px solid #a90029;
+
+  border: 2px solid var(--red-dark);
   border-radius: 28px;
+
   background:
-    radial-gradient(ellipse at 0% 20%,
-      rgba(130, 0, 35, .12), transparent 40%),
-    radial-gradient(ellipse at 100% 75%,
-      rgba(110, 0, 30, .12), transparent 40%),
-    rgba(9, 2, 5, .91);
+    radial-gradient(
+      ellipse at 0% 20%,
+      rgba(130, 0, 35, .10),
+      transparent 40%
+    ),
+    rgba(9, 2, 5, .96);
+
   box-shadow:
-    0 0 18px rgba(255, 0, 60, .15),
-    inset 0 0 35px rgba(255, 0, 60, .025);
+    0 0 20px rgba(255, 0, 60, .13),
+    inset 0 0 30px rgba(255, 0, 60, .025);
+
   overflow: hidden;
-  animation: containerGlow 7s ease-in-out infinite alternate;
 }
 
 .container::before {
   content: "✿";
+
   position: absolute;
   top: 48%;
   right: -38px;
-  z-index: 0;
-  color: rgba(255, 20, 65, .055);
+
+  color: rgba(255, 20, 65, .045);
   font-size: 170px;
+
   pointer-events: none;
-  transform: rotate(20deg);
 }
 
 .container::after {
   content: "❀";
+
   position: absolute;
   bottom: 100px;
   left: -38px;
-  z-index: 0;
-  color: rgba(255, 20, 65, .055);
+
+  color: rgba(255, 20, 65, .045);
   font-size: 150px;
+
   pointer-events: none;
 }
 
@@ -150,264 +159,172 @@ body::after {
   z-index: 1;
 }
 
-@keyframes containerGlow {
-  from {
-    border-color: #650018;
-    box-shadow: 0 0 10px #65001855;
-  }
-  to {
-    border-color: #ff1744;
-    box-shadow: 0 0 24px #ff174455;
-  }
-}
-
-/* HEADER DAN BANNER */
+/* =================================
+   3. BANNER UTAMA
+================================= */
 
 .hero {
   text-align: center;
 }
 
 /*
-  Banner dibuat melebur dengan halaman.
-  Tidak ada batas bawah yang keras.
+  Banner menggunakan ukuran asli secara proporsional.
+  Tidak dipotong dan tidak memakai logo tambahan.
 */
 
 .hero-art {
   position: relative;
-  height: 260px;
+
+  width: calc(100% + 34px);
   margin: 0 -17px;
+
   overflow: hidden;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at center,
-      #25000b, #090205 75%);
+  line-height: 0;
+
+  background: var(--background);
 }
 
 .banner-image {
-  position: absolute;
-  inset: 0;
+  display: block;
+
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 45%;
-  opacity: .88;
+  height: auto;
+
+  object-fit: contain;
+
+  /*
+    Gradasi bawah untuk menyatukan
+    banner dengan background website.
+  */
 
   -webkit-mask-image: linear-gradient(
     to bottom,
     black 0%,
-    black 48%,
-    rgba(0,0,0,.85) 65%,
+    black 78%,
+    rgba(0,0,0,.85) 88%,
     transparent 100%
   );
 
   mask-image: linear-gradient(
     to bottom,
     black 0%,
-    black 48%,
-    rgba(0,0,0,.85) 65%,
+    black 78%,
+    rgba(0,0,0,.85) 88%,
     transparent 100%
   );
-
-  animation: bannerLight 9s ease-in-out infinite alternate;
 }
 
-/* Menyamarkan sisi dan bagian bawah banner */
-
-.hero-art::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      to right,
-      #090205 0%,
-      transparent 12%,
-      transparent 88%,
-      #090205 100%
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(9,2,5,.12) 0%,
-      transparent 35%,
-      rgba(9,2,5,.45) 70%,
-      #090205 100%
-    );
-}
-
-.hero-art::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  pointer-events: none;
-  box-shadow: inset 0 0 55px rgba(8, 2, 5, .45);
-}
-
-@keyframes bannerLight {
-  from {
-    filter: brightness(.78) saturate(.95);
-  }
-  to {
-    filter: brightness(1) saturate(1.2);
-  }
-}
-
-/* LOGO */
-
-.logo {
-  position: absolute;
-  z-index: 3;
-  width: 135px;
-  height: 135px;
-  top: 47%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border: 3px solid var(--red);
-  border-radius: 50%;
-  background: url("assets/wibu-logo.jpg") center / cover no-repeat;
-  box-shadow:
-    0 0 12px var(--red),
-    0 0 35px rgba(255, 0, 60, .45);
-  animation: logoPulse 5s ease-in-out infinite alternate;
-}
-
-@keyframes logoPulse {
-  from {
-    box-shadow: 0 0 10px #800020;
-    border-color: #a90029;
-  }
-  to {
-    box-shadow:
-      0 0 25px #ff1744,
-      0 0 50px #ff174466;
-    border-color: #ff5577;
-  }
-}
-
-/* TITLE */
-
-h1 {
-  margin-top: 5px;
-  font-size: clamp(35px, 9vw, 53px);
-  font-style: italic;
-  font-weight: 900;
-  letter-spacing: -2px;
-  background: linear-gradient(
-    90deg,
-    #a90029,
-    #ff6688,
-    #fff,
-    #ff1744,
-    #a90029
-  );
-  background-size: 300% 100%;
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
-  animation: titleMove 7s linear infinite;
-}
-
-@keyframes titleMove {
-  to { background-position: 300% center; }
-}
-
-.slogan {
-  margin-top: 9px;
-  color: var(--red);
-  font-size: 20px;
-  letter-spacing: 8px;
-  text-shadow: 0 0 12px var(--red);
-}
+/* =================================
+   4. SAMBUTAN
+================================= */
 
 .welcome {
-  margin: 25px auto;
-  max-width: 520px;
+  max-width: 530px;
+
+  margin: 22px auto 25px;
+
   color: #d7c2c7;
+
   font-size: 15px;
   line-height: 1.8;
+  text-align: center;
 }
 
-/* TAGS */
+/* =================================
+   5. TAG KATEGORI
+================================= */
 
 .tags {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
+
   gap: 10px;
-  margin: 25px 0 38px;
+
+  margin: 20px 0 32px;
 }
 
 .tag {
   padding: 11px 17px;
-  border: 1px solid #a90029;
+
+  border: 1px solid var(--red-dark);
   border-radius: 30px;
+
   background: linear-gradient(
     120deg,
     #26040d,
     #100207
   );
+
   color: var(--pink);
-  box-shadow: 0 0 12px rgba(255, 0, 60, .15);
-  animation: tagGlow 6s infinite alternate;
+
+  box-shadow: 0 0 10px rgba(255, 0, 60, .12);
 }
 
-@keyframes tagGlow {
-  from { border-color: #650018; }
-  to {
-    border-color: #ff1744;
-    box-shadow: 0 0 14px #ff174433;
-  }
-}
-
-/* PENGUMUMAN TAG ANGGOTA */
+/* =================================
+   6. PENGUMUMAN TAG ANGGOTA
+================================= */
 
 .member-notice {
-  margin: 0 0 32px;
-  padding: 16px;
-  border: 1px solid rgba(255, 23, 68, .55);
+  margin-bottom: 35px;
+  padding: 17px;
+
+  border: 1px solid var(--red-dark);
   border-left: 4px solid var(--red);
-  border-radius: 15px;
+
+  border-radius: 17px;
+
   background:
     linear-gradient(
       110deg,
-      rgba(90, 0, 25, .35),
-      rgba(20, 2, 8, .85)
+      rgba(90, 0, 25, .32),
+      rgba(20, 2, 8, .9)
     );
-  box-shadow: 0 0 15px rgba(255, 0, 60, .08);
+
+  box-shadow: 0 0 15px rgba(255, 0, 60, .07);
+
   text-align: left;
 }
 
 .member-notice h3 {
-  margin-bottom: 8px;
-  color: #ff5474;
+  margin-bottom: 10px;
+
+  color: var(--red-light);
+
   font-size: 15px;
 }
 
 .member-notice p {
   color: #d8bbc3;
+
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
-/* SECTION TITLE */
+/* =================================
+   7. JUDUL MENU
+================================= */
 
 .section-title {
   display: flex;
   align-items: center;
+
   gap: 12px;
+
   margin-bottom: 20px;
+
   color: var(--red);
+
   font-size: 19px;
   letter-spacing: 2px;
-  text-shadow: 0 0 12px #ff003c66;
 }
 
 .section-title::after {
   content: "";
+
   height: 2px;
   flex: 1;
+
   background: linear-gradient(
     90deg,
     var(--red),
@@ -415,26 +332,33 @@ h1 {
   );
 }
 
-/* MENU */
+/* =================================
+   8. KARTU MENU
+================================= */
 
 .menu {
   display: flex;
   flex-direction: column;
+
   gap: 17px;
 }
 
 .card {
   display: flex;
   align-items: center;
+
   gap: 15px;
   min-height: 110px;
+
   padding: 14px;
-  border: 2px solid #990025;
+
+  border: 2px solid var(--red-dark);
   border-radius: 23px;
+
   background:
     radial-gradient(
       ellipse at 0% 50%,
-      rgba(160, 0, 40, .15),
+      rgba(160, 0, 40, .14),
       transparent 55%
     ),
     linear-gradient(
@@ -442,59 +366,56 @@ h1 {
       #21050d,
       #090204
     );
-  color: white;
-  text-decoration: none;
-  box-shadow:
-    0 0 12px rgba(255, 0, 60, .12),
-    inset 0 0 20px rgba(255, 0, 60, .025);
-  transition:
-    transform .25s,
-    box-shadow .25s,
-    border-color .25s;
-  animation: cardPulse 7s ease-in-out infinite alternate;
-}
 
-@keyframes cardPulse {
-  from {
-    border-color: #580017;
-    box-shadow: 0 0 5px #580017;
-  }
-  to {
-    border-color: #ff1744;
-    box-shadow: 0 0 16px #ff174455;
-  }
+  color: var(--white);
+  text-decoration: none;
+
+  box-shadow: 0 0 12px var(--glow);
+
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
 }
 
 .card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0 25px #ff003c55;
+
+  border-color: var(--red);
+
+  box-shadow: 0 0 22px rgba(255, 0, 60, .28);
 }
 
 .card:active {
-  transform: scale(.97);
+  transform: scale(.98);
 }
+
+/* ICON MENU */
 
 .icon {
   width: 75px;
   height: 75px;
+
   flex-shrink: 0;
+
   display: grid;
   place-items: center;
+
   border: 2px solid var(--red);
   border-radius: 19px;
+
   background: linear-gradient(
     135deg,
     #36000e,
     #120208
   );
+
   font-size: 38px;
-  animation: iconPulse 5s infinite alternate;
+
+  box-shadow: 0 0 10px rgba(255, 0, 60, .15);
 }
 
-@keyframes iconPulse {
-  from { box-shadow: 0 0 5px #70001b; }
-  to { box-shadow: 0 0 18px #ff003c88; }
-}
+/* INFORMASI MENU */
 
 .info {
   flex: 1;
@@ -503,56 +424,80 @@ h1 {
 
 .info h3 {
   margin-bottom: 7px;
-  font-size: 18px;
+
   color: white;
+  font-size: 18px;
 }
 
 .info p {
   color: var(--muted);
+
   font-size: 13px;
   line-height: 1.5;
 }
 
+/* PANAH */
+
 .arrow {
   flex-shrink: 0;
+
   color: var(--red);
+
   font-size: 34px;
+
   text-shadow: 0 0 12px var(--red);
 }
 
-/* PREMIUM LOCKED */
+/* =================================
+   9. PREMIUM LOCKED
+================================= */
 
 .premium-locked {
   border-color: #a90029;
+
   background:
     radial-gradient(
       circle at right,
-      rgba(255, 0, 60, .15),
+      rgba(255, 0, 60, .13),
       transparent 55%
     ),
-    linear-gradient(110deg, #21050d, #090204);
+    linear-gradient(
+      110deg,
+      #21050d,
+      #090204
+    );
 }
 
 .lock-label {
   display: inline-block;
+
   margin-left: 5px;
   padding: 3px 7px;
+
   border: 1px solid var(--red);
   border-radius: 6px;
-  color: #ff5577;
+
+  color: #ff6685;
+
   font-size: 9px;
-  vertical-align: middle;
   letter-spacing: 1px;
+
+  vertical-align: middle;
 }
 
-/* PANEL PREMIUM */
+/* =================================
+   10. PANEL PREMIUM
+================================= */
 
 .premium-info {
   display: none;
+
   margin-top: 18px;
   padding: 20px;
+
   border: 2px solid var(--red);
   border-radius: 20px;
+
   background:
     radial-gradient(
       ellipse at top,
@@ -560,7 +505,531 @@ h1 {
       transparent 70%
     ),
     #100207;
+
   text-align: center;
+}
+
+.premium-info.show {
+  display: block;
+}
+
+.premium-symbol {
+  margin-bottom: 10px;
+  font-size: 45px;
+}
+
+.premium-info h3 {
+  margin-bottom: 12px;
+  color: var(--red);
+}
+
+.premium-info p {
+  color: #d6c4c8;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.premium-info strong {
+  display: inline-block;
+
+  margin: 15px 0;
+
+  color: #ff1744;
+
+  font-size: 30px;
+
+  text-shadow: 0 0 15px red;
+}
+
+.premium-requirements {
+  margin-top: 18px;
+  padding: 15px;
+
+  border: 1px solid #7d1731;
+  border-radius: 13px;
+
+  background: rgba(80, 0, 20, .25);
+
+  text-align: left;
+}
+
+.premium-requirements p {
+  margin-bottom: 9px;
+}
+
+.premium-requirements p:first-child {
+  margin-bottom: 14px;
+
+  color: #ff4568;
+  font-weight: bold;
+}
+
+.premium-notice {
+  margin-top: 17px;
+  padding: 12px;
+
+  border-left: 3px solid var(--red);
+
+  background: rgba(255, 0, 60, .07);
+
+  text-align: left;
+}
+
+.close-btn {
+  margin-top: 17px;
+  padding: 11px 22px;
+
+  border: 1px solid var(--red);
+  border-radius: 10px;
+
+  background: #35000c;
+  color: white;
+
+  cursor: pointer;
+}
+
+/* =================================
+   11. TOMBOL SHARE
+================================= */
+
+.share {
+  width: 100%;
+
+  margin-top: 30px;
+  padding: 18px;
+
+  border: 2px solid var(--red);
+  border-radius: 17px;
+
+  background: linear-gradient(
+    90deg,
+    #21030b,
+    #480010,
+    #21030b
+  );
+
+  color: var(--pink);
+
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow: 0 0 15px var(--glow);
+
+  transition: .2s ease;
+}
+
+.share:hover {
+  box-shadow: 0 0 25px rgba(255, 0, 60, .35);
+  background: #35000e;
+}
+
+/* =================================
+   12. FOOTER
+================================= */
+
+footer {
+  margin-top: 28px;
+
+  color: #aa7e88;
+
+  text-align: center;
+
+  font-size: 12px;
+  line-height: 2;
+}
+
+/* =================================
+   13. RESPONSIVE HP
+================================= */
+
+@media (max-width: 420px) {
+
+  body {
+    padding: 12px 8px 25px;
+  }
+
+  .container {
+    padding: 0 12px 25px;
+  }
+
+  .hero-art {
+    width: calc(100% + 24px);
+    margin: 0 -12px;
+  }
+
+  .card {
+    min-height: 100px;
+
+    gap: 11px;
+    padding: 11px;
+  }
+
+  .icon {
+    width: 65px;
+    height: 65px;
+
+    font-size: 32px;
+  }
+
+  .info h3 {
+    font-size: 16px;
+  }
+
+  .info p {
+    font-size: 12px;
+  }
+
+  .arrow {
+    font-size: 28px;
+  }
+
+  .member-notice {
+    padding: 14px;
+  }
+
+}
+
+/* =================================
+   14. AKSESIBILITAS
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<!-- =================================
+     BANNER UTAMA
+================================= -->
+
+<header class="hero">
+
+  <div class="hero-art">
+
+    <img
+      class="banner-image"
+      src="assets/wibu-banner.png"
+      alt="WIBU KERAS Official Banner"
+    >
+
+  </div>
+
+  <p class="welcome">
+    Selamat datang di komunitas clan Wibu Keras.
+    Bersatu, berkembang, dan menjadi yang terkuat!
+  </p>
+
+</header>
+
+
+<!-- =================================
+     PENGUMUMAN ANGGOTA
+================================= -->
+
+<section class="member-notice">
+
+  <h3>🏷️ WAJIB UBAH TAG ANGGOTA</h3>
+
+  <p>
+    Seluruh anggota WAJIB mengubah tag sesuai
+    nickname (nick) dan ID akun masing-masing
+    di aplikasi WIBUKU.
+
+    Pastikan data benar agar mudah dikenali
+    dan didata oleh pengurus klan.
+  </p>
+
+</section>
+
+
+<!-- =================================
+     MENU KOMUNITAS
+================================= -->
+
+<h2 class="section-title">
+  ✦ MENU KOMUNITAS
+</h2>
+
+<section class="menu">
+
+  <!-- 1. RUANG PUBLIC -->
+
+  <a
+    class="card"
+    href="https://chat.whatsapp.com/KTSF6tm74Q4GftQAm6IwOf?s=cl&p=a&iam=2"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+
+    <div class="icon">🌐</div>
+
+    <div class="info">
+      <h3>Ruang Public</h3>
+
+      <p>
+        Grup chat utama semua member.
+        Ngobrol dan berbagi meme.
+      </p>
+    </div>
+
+    <span class="arrow">➜</span>
+
+  </a>
+
+
+  <!-- 2. RUANG BOT & GAME -->
+
+  <a
+    class="card"
+    href="https://chat.whatsapp.com/FM9SbG3qdO5EeDPVN1VaNR?s=cl&p=a&iam=2"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+
+    <div class="icon">🎮</div>
+
+    <div class="info">
+      <h3>Ruang Bot & Game</h3>
+
+      <p>
+        Bebas main bot, game,
+        download video dll.
+      </p>
+    </div>
+
+    <span class="arrow">➜</span>
+
+  </a>
+
+
+  <!-- 3. INFO PREMIUM -->
+
+  <a
+    class="card premium-locked"
+    href="#premiumInfo"
+    onclick="togglePremium(); return false;"
+    aria-controls="premiumInfo"
+  >
+
+    <div class="icon">🔒</div>
+
+    <div class="info">
+      <h3>
+        Info Premium
+        <span class="lock-label">LOCKED</span>
+      </h3>
+
+      <p>
+        Khusus member dengan total
+        donasi minimal 50K.
+      </p>
+    </div>
+
+    <span class="arrow">➜</span>
+
+  </a>
+
+
+  <!-- 4. INFO MANCING -->
+
+  <a
+    class="card"
+    href="https://chat.whatsapp.com/LxfAloSWFB116uIPBsmmCH?s=cl&p=a&iam=2"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+
+    <div class="icon">🎣</div>
+
+    <div class="info">
+      <h3>Info Mancing</h3>
+
+      <p>
+        Informasi seputar WibuFish.
+      </p>
+    </div>
+
+    <span class="arrow">➜</span>
+
+  </a>
+
+</section>
+
+
+<!-- =================================
+     PANEL PREMIUM
+================================= -->
+
+<div
+  class="premium-info"
+  id="premiumInfo"
+  aria-hidden="true"
+>
+
+  <div class="premium-symbol">🔒</div>
+
+  <h3>AKSES PREMIUM TERKUNCI</h3>
+
+  <p>
+    Grup eksklusif untuk anggota
+    WIBU KERAS yang memenuhi persyaratan.
+  </p>
+
+  <strong>50K+</strong>
+
+  <div class="premium-requirements">
+
+    <p>📌 PERSYARATAN AKSES</p>
+
+    <p>✓ Total donasi minimal 50.000</p>
+
+    <p>✓ Menggunakan akun WIBUKU sendiri</p>
+
+    <p>✓ Verifikasi kepada admin</p>
+
+  </div>
+
+  <p class="premium-notice">
+    Setelah donasi diverifikasi oleh admin,
+    kamu akan mendapatkan link undangan
+    grup Info Premium.
+  </p>
+
+  <button
+    class="close-btn"
+    onclick="togglePremium()"
+  >
+    TUTUP
+  </button>
+
+</div>
+
+
+<!-- =================================
+     SHARE WEBSITE
+================================= -->
+
+<button
+  class="share"
+  onclick="shareWebsite()"
+>
+  🎁 SHARE KE SESAMA WIBU
+</button>
+
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer>
+
+  © 2026 WIBU KERAS<br>
+  二次元最高
+
+</footer>
+
+</main>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
+<script>
+
+/* PANEL PREMIUM */
+
+function togglePremium() {
+
+  const panel = document.getElementById("premiumInfo");
+
+  const isOpen = panel.classList.toggle("show");
+
+  panel.setAttribute(
+    "aria-hidden",
+    String(!isOpen)
+  );
+
+  if (isOpen) {
+
+    setTimeout(() => {
+
+      panel.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+
+    }, 100);
+
+  }
+
+}
+
+
+/* SHARE WEBSITE */
+
+async function shareWebsite() {
+
+  const data = {
+
+    title: "WIBU KERAS",
+
+    text:
+      "Yuk bergabung dengan komunitas WIBU KERAS!",
+
+    url: window.location.href
+
+  };
+
+  try {
+
+    if (navigator.share) {
+
+      await navigator.share(data);
+
+    } else if (navigator.clipboard) {
+
+      await navigator.clipboard.writeText(data.url);
+
+      alert("Link website berhasil disalin!");
+
+    } else {
+
+      alert("Silakan salin link website secara manual.");
+
+    }
+
+  } catch (error) {
+
+    if (error.name !== "AbortError") {
+
+      alert("Silakan salin link website secara manual.");
+
+    }
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
+n: center;
 }
 
 .premium-info.show {
