@@ -9,26 +9,17 @@
 <title>WIBU KERAS — Official Community</title>
 
 <style>
-
-/* =================================
-   1. WARNA DAN PENGATURAN DASAR
-================================= */
-
 :root {
   --red: #ff1744;
   --red-light: #ff6685;
   --red-dark: #850020;
-
   --background: #080205;
   --card: #16050a;
-  --card-light: #21070e;
-
   --white: #ffffff;
   --pink: #ff9aaa;
   --muted: #cbaab3;
-
-  --border: rgba(255, 23, 68, .65);
-  --glow: rgba(255, 0, 60, .18);
+  --border: rgba(255,23,68,.65);
+  --glow: rgba(255,0,60,.18);
 }
 
 * {
@@ -45,23 +36,12 @@ body {
   min-height: 100vh;
   padding: 15px 9px 30px;
   overflow-x: hidden;
-
   font-family: Arial, sans-serif;
   color: var(--white);
-
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(95, 0, 25, .20),
-      transparent 55%
-    ),
-    #080205;
-
+  background: #080205;
   position: relative;
   isolation: isolate;
 }
-
-/* ORNAMEN BACKGROUND STATIS */
 
 body::before {
   content: "";
@@ -69,18 +49,9 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-
   background:
-    radial-gradient(
-      circle at 5% 25%,
-      rgba(255, 0, 55, .045),
-      transparent 25%
-    ),
-    radial-gradient(
-      circle at 95% 65%,
-      rgba(190, 0, 45, .045),
-      transparent 27%
-    );
+    radial-gradient(circle at 5% 25%,rgba(255,0,55,.045),transparent 25%),
+    radial-gradient(circle at 95% 65%,rgba(190,0,45,.045),transparent 27%);
 }
 
 body::after {
@@ -89,68 +60,46 @@ body::after {
   z-index: -1;
   top: 15%;
   right: -35px;
-
-  color: rgba(255, 30, 70, .045);
+  color: rgba(255,30,70,.045);
   font-size: 190px;
-
   pointer-events: none;
 }
 
-/* =================================
-   2. CONTAINER UTAMA
-================================= */
+/* CONTAINER */
 
 .container {
   position: relative;
   isolation: isolate;
-
   width: 100%;
   max-width: 650px;
-
   margin: auto;
   padding: 0 17px 28px;
-
   border: 2px solid var(--red-dark);
   border-radius: 28px;
-
-  background:
-    radial-gradient(
-      ellipse at 0% 20%,
-      rgba(130, 0, 35, .10),
-      transparent 40%
-    ),
-    rgba(9, 2, 5, .96);
-
+  background: #090205;
   box-shadow:
-    0 0 20px rgba(255, 0, 60, .13),
-    inset 0 0 30px rgba(255, 0, 60, .025);
-
+    0 0 20px rgba(255,0,60,.13),
+    inset 0 0 30px rgba(255,0,60,.025);
   overflow: hidden;
 }
 
 .container::before {
   content: "✿";
-
   position: absolute;
   top: 48%;
   right: -38px;
-
-  color: rgba(255, 20, 65, .045);
+  color: rgba(255,20,65,.045);
   font-size: 170px;
-
   pointer-events: none;
 }
 
 .container::after {
   content: "❀";
-
   position: absolute;
   bottom: 100px;
   left: -38px;
-
-  color: rgba(255, 20, 65, .045);
+  color: rgba(255,20,65,.045);
   font-size: 150px;
-
   pointer-events: none;
 }
 
@@ -159,43 +108,25 @@ body::after {
   z-index: 1;
 }
 
-/* =================================
-   3. BANNER UTAMA
-================================= */
+/* BANNER */
 
 .hero {
   text-align: center;
 }
 
-/*
-  Banner menggunakan ukuran asli secara proporsional.
-  Tidak dipotong dan tidak memakai logo tambahan.
-*/
-
 .hero-art {
-  position: relative;
-
   width: calc(100% + 34px);
   margin: 0 -17px;
-
   overflow: hidden;
   line-height: 0;
-
   background: var(--background);
 }
 
 .banner-image {
   display: block;
-
   width: 100%;
   height: auto;
-
   object-fit: contain;
-
-  /*
-    Gradasi bawah untuk menyatukan
-    banner dengan background website.
-  */
 
   -webkit-mask-image: linear-gradient(
     to bottom,
@@ -214,208 +145,104 @@ body::after {
   );
 }
 
-/* =================================
-   4. SAMBUTAN
-================================= */
+/* WELCOME */
 
 .welcome {
   max-width: 530px;
-
   margin: 22px auto 25px;
-
   color: #d7c2c7;
-
   font-size: 15px;
   line-height: 1.8;
   text-align: center;
 }
 
-/* =================================
-   5. TAG KATEGORI
-================================= */
-
-.tags {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-
-  gap: 10px;
-
-  margin: 20px 0 32px;
-}
-
-.tag {
-  padding: 11px 17px;
-
-  border: 1px solid var(--red-dark);
-  border-radius: 30px;
-
-  background: linear-gradient(
-    120deg,
-    #26040d,
-    #100207
-  );
-
-  color: var(--pink);
-
-  box-shadow: 0 0 10px rgba(255, 0, 60, .12);
-}
-
-/* =================================
-   6. PENGUMUMAN TAG ANGGOTA
-================================= */
+/* MEMBER NOTICE */
 
 .member-notice {
   margin-bottom: 35px;
-  padding: 17px;
-
+  padding: 18px;
   border: 1px solid var(--red-dark);
   border-left: 4px solid var(--red);
-
   border-radius: 17px;
-
-  background:
-    linear-gradient(
-      110deg,
-      rgba(90, 0, 25, .32),
-      rgba(20, 2, 8, .9)
-    );
-
-  box-shadow: 0 0 15px rgba(255, 0, 60, .07);
-
-  text-align: left;
+  background: #16050a;
+  box-shadow: 0 0 15px rgba(255,0,60,.07);
 }
 
 .member-notice h3 {
-  margin-bottom: 10px;
-
+  margin-bottom: 12px;
   color: var(--red-light);
-
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .member-notice p {
   color: #d8bbc3;
-
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.9;
 }
 
-/* =================================
-   7. JUDUL MENU
-================================= */
+/* SECTION TITLE */
 
 .section-title {
   display: flex;
   align-items: center;
-
   gap: 12px;
-
   margin-bottom: 20px;
-
   color: var(--red);
-
   font-size: 19px;
   letter-spacing: 2px;
 }
 
 .section-title::after {
   content: "";
-
   height: 2px;
   flex: 1;
-
-  background: linear-gradient(
-    90deg,
-    var(--red),
-    transparent
-  );
+  background: linear-gradient(90deg,var(--red),transparent);
 }
 
-/* =================================
-   8. KARTU MENU
-================================= */
+/* MENU */
 
 .menu {
   display: flex;
   flex-direction: column;
-
   gap: 17px;
 }
 
 .card {
   display: flex;
   align-items: center;
-
   gap: 15px;
   min-height: 110px;
-
-  padding: 14px;
-
+  padding: 16px 14px;
   border: 2px solid var(--red-dark);
   border-radius: 23px;
-
-  background:
-    radial-gradient(
-      ellipse at 0% 50%,
-      rgba(160, 0, 40, .14),
-      transparent 55%
-    ),
-    linear-gradient(
-      110deg,
-      #21050d,
-      #090204
-    );
-
+  background: linear-gradient(110deg,#21050d,#090204);
   color: var(--white);
   text-decoration: none;
-
   box-shadow: 0 0 12px var(--glow);
-
-  transition:
-    transform .2s ease,
-    border-color .2s ease,
-    box-shadow .2s ease;
+  transition: transform .2s ease,border-color .2s ease;
 }
 
 .card:hover {
   transform: translateY(-3px);
-
   border-color: var(--red);
-
-  box-shadow: 0 0 22px rgba(255, 0, 60, .28);
+  box-shadow: 0 0 22px rgba(255,0,60,.28);
 }
 
 .card:active {
   transform: scale(.98);
 }
 
-/* ICON MENU */
-
 .icon {
   width: 75px;
   height: 75px;
-
   flex-shrink: 0;
-
   display: grid;
   place-items: center;
-
   border: 2px solid var(--red);
   border-radius: 19px;
-
-  background: linear-gradient(
-    135deg,
-    #36000e,
-    #120208
-  );
-
+  background: linear-gradient(135deg,#36000e,#120208);
   font-size: 38px;
-
-  box-shadow: 0 0 10px rgba(255, 0, 60, .15);
 }
-
-/* INFORMASI MENU */
 
 .info {
   flex: 1;
@@ -423,89 +250,59 @@ body::after {
 }
 
 .info h3 {
-  margin-bottom: 7px;
-
+  margin-bottom: 8px;
   color: white;
   font-size: 18px;
 }
 
 .info p {
   color: var(--muted);
-
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.7;
 }
 
-/* PANAH */
+.info .rule-hint {
+  display: block;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,23,68,.2);
+  color: #ff9aaa;
+  font-size: 12px;
+  line-height: 1.6;
+}
 
 .arrow {
   flex-shrink: 0;
-
   color: var(--red);
-
   font-size: 34px;
-
   text-shadow: 0 0 12px var(--red);
 }
 
-/* =================================
-   9. PREMIUM LOCKED
-================================= */
+/* PREMIUM */
 
 .premium-locked {
   border-color: #a90029;
-
-  background:
-    radial-gradient(
-      circle at right,
-      rgba(255, 0, 60, .13),
-      transparent 55%
-    ),
-    linear-gradient(
-      110deg,
-      #21050d,
-      #090204
-    );
 }
 
 .lock-label {
   display: inline-block;
-
   margin-left: 5px;
   padding: 3px 7px;
-
   border: 1px solid var(--red);
   border-radius: 6px;
-
   color: #ff6685;
-
   font-size: 9px;
   letter-spacing: 1px;
-
   vertical-align: middle;
 }
 
-/* =================================
-   10. PANEL PREMIUM
-================================= */
-
 .premium-info {
   display: none;
-
   margin-top: 18px;
   padding: 20px;
-
   border: 2px solid var(--red);
   border-radius: 20px;
-
-  background:
-    radial-gradient(
-      ellipse at top,
-      #390010,
-      transparent 70%
-    ),
-    #100207;
-
+  background: #100207;
   text-align: center;
 }
 
@@ -525,32 +322,24 @@ body::after {
 
 .premium-info p {
   color: #d6c4c8;
-
   font-size: 14px;
   line-height: 1.7;
 }
 
 .premium-info strong {
   display: inline-block;
-
   margin: 15px 0;
-
   color: #ff1744;
-
   font-size: 30px;
-
   text-shadow: 0 0 15px red;
 }
 
 .premium-requirements {
   margin-top: 18px;
   padding: 15px;
-
   border: 1px solid #7d1731;
   border-radius: 13px;
-
-  background: rgba(80, 0, 20, .25);
-
+  background: rgba(80,0,20,.25);
   text-align: left;
 }
 
@@ -560,7 +349,6 @@ body::after {
 
 .premium-requirements p:first-child {
   margin-bottom: 14px;
-
   color: #ff4568;
   font-weight: bold;
 }
@@ -568,85 +356,86 @@ body::after {
 .premium-notice {
   margin-top: 17px;
   padding: 12px;
-
   border-left: 3px solid var(--red);
-
-  background: rgba(255, 0, 60, .07);
-
+  background: rgba(255,0,60,.07);
   text-align: left;
 }
 
 .close-btn {
   margin-top: 17px;
   padding: 11px 22px;
-
   border: 1px solid var(--red);
   border-radius: 10px;
-
   background: #35000c;
   color: white;
-
   cursor: pointer;
 }
 
-/* =================================
-   11. TOMBOL SHARE
-================================= */
+/* GENERAL NOTICE */
+
+.community-notice {
+  margin-top: 30px;
+  padding: 21px 17px;
+  border: 1px solid #a32140;
+  border-radius: 20px;
+  background: #1b080e;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(255,0,60,.08);
+}
+
+.community-notice h3 {
+  margin-bottom: 13px;
+  color: var(--red-light);
+  font-size: 17px;
+}
+
+.community-notice p {
+  color: #d0c4c8;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.community-notice strong {
+  display: block;
+  margin-top: 17px;
+  color: #ff5275;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* SHARE */
 
 .share {
   width: 100%;
-
-  margin-top: 30px;
+  margin-top: 25px;
   padding: 18px;
-
   border: 2px solid var(--red);
   border-radius: 17px;
-
-  background: linear-gradient(
-    90deg,
-    #21030b,
-    #480010,
-    #21030b
-  );
-
+  background: linear-gradient(90deg,#21030b,#480010,#21030b);
   color: var(--pink);
-
   font-size: 16px;
   font-weight: bold;
-
   cursor: pointer;
-
   box-shadow: 0 0 15px var(--glow);
-
-  transition: .2s ease;
 }
 
 .share:hover {
-  box-shadow: 0 0 25px rgba(255, 0, 60, .35);
-  background: #35000e;
+  box-shadow: 0 0 25px rgba(255,0,60,.35);
 }
 
-/* =================================
-   12. FOOTER
-================================= */
+/* FOOTER */
 
 footer {
   margin-top: 28px;
-
   color: #aa7e88;
-
   text-align: center;
-
   font-size: 12px;
   line-height: 2;
 }
 
-/* =================================
-   13. RESPONSIVE HP
-================================= */
+/* RESPONSIVE */
 
 @media (max-width: 420px) {
-
   body {
     padding: 12px 8px 25px;
   }
@@ -661,21 +450,18 @@ footer {
   }
 
   .card {
-    min-height: 100px;
-
     gap: 11px;
-    padding: 11px;
+    padding: 13px 10px;
   }
 
   .icon {
-    width: 65px;
-    height: 65px;
-
-    font-size: 32px;
+    width: 62px;
+    height: 62px;
+    font-size: 30px;
   }
 
   .info h3 {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .info p {
@@ -683,18 +469,13 @@ footer {
   }
 
   .arrow {
-    font-size: 28px;
+    font-size: 27px;
   }
 
   .member-notice {
-    padding: 14px;
+    padding: 15px;
   }
-
 }
-
-/* =================================
-   14. AKSESIBILITAS
-================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -704,7 +485,6 @@ footer {
     transition-duration: .01ms !important;
   }
 }
-
 </style>
 </head>
 
@@ -712,20 +492,16 @@ footer {
 
 <main class="container">
 
-<!-- =================================
-     BANNER UTAMA
-================================= -->
+<!-- BANNER -->
 
 <header class="hero">
 
   <div class="hero-art">
-
     <img
       class="banner-image"
       src="assets/wibu-banner.png"
       alt="WIBU KERAS Official Banner"
     >
-
   </div>
 
   <p class="welcome">
@@ -736,9 +512,7 @@ footer {
 </header>
 
 
-<!-- =================================
-     PENGUMUMAN ANGGOTA
-================================= -->
+<!-- WAJIB UBAH TAG -->
 
 <section class="member-notice">
 
@@ -746,19 +520,27 @@ footer {
 
   <p>
     Seluruh anggota WAJIB mengubah tag sesuai
-    nickname (nick) dan ID akun masing-masing
+    NICKNAME (NICK) dan ID akun masing-masing
     di aplikasi WIBUKU.
 
-    Pastikan data benar agar mudah dikenali
-    dan didata oleh pengurus klan.
+    <br><br>
+
+    Pastikan nickname dan ID yang dicantumkan
+    benar dan sesuai dengan akun WIBUKU agar
+    pengurus mudah mengenali, mendata, serta
+    mengelola seluruh anggota klan.
+
+    <br><br>
+
+    ❗ Jangan menggunakan data milik orang lain.
+    Anggota yang belum menyesuaikan tag WAJIB
+    segera memperbaikinya.
   </p>
 
 </section>
 
 
-<!-- =================================
-     MENU KOMUNITAS
-================================= -->
+<!-- MENU KOMUNITAS -->
 
 <h2 class="section-title">
   ✦ MENU KOMUNITAS
@@ -766,7 +548,7 @@ footer {
 
 <section class="menu">
 
-  <!-- 1. RUANG PUBLIC -->
+  <!-- RUANG PUBLIC -->
 
   <a
     class="card"
@@ -778,12 +560,19 @@ footer {
     <div class="icon">🌐</div>
 
     <div class="info">
+
       <h3>Ruang Public</h3>
 
       <p>
-        Grup chat utama semua member.
-        Ngobrol dan berbagi meme.
+        Grup utama seluruh anggota untuk
+        berkomunikasi, berdiskusi, dan berbagi meme.
       </p>
+
+      <span class="rule-hint">
+        📌 Jaga sopan santun, hindari spam,
+        keributan, dan saling menghormati anggota.
+      </span>
+
     </div>
 
     <span class="arrow">➜</span>
@@ -791,7 +580,7 @@ footer {
   </a>
 
 
-  <!-- 2. RUANG BOT & GAME -->
+  <!-- RUANG BOT & GAME -->
 
   <a
     class="card"
@@ -803,12 +592,19 @@ footer {
     <div class="icon">🎮</div>
 
     <div class="info">
+
       <h3>Ruang Bot & Game</h3>
 
       <p>
-        Bebas main bot, game,
-        download video dll.
+        Tempat bermain game melalui bot,
+        mencoba fitur bot, dan berbagi hiburan.
       </p>
+
+      <span class="rule-hint">
+        📌 Gunakan bot dengan bijak.
+        Hindari spam perintah dan penyalahgunaan fitur.
+      </span>
+
     </div>
 
     <span class="arrow">➜</span>
@@ -816,7 +612,7 @@ footer {
   </a>
 
 
-  <!-- 3. INFO PREMIUM -->
+  <!-- INFO PREMIUM -->
 
   <a
     class="card premium-locked"
@@ -828,15 +624,22 @@ footer {
     <div class="icon">👑</div>
 
     <div class="info">
+
       <h3>
         Info Premium
         <span class="lock-label">LOCKED</span>
       </h3>
 
       <p>
-        Khusus member dengan total
+        Ruang khusus anggota dengan total
         donasi minimal 50K.
       </p>
+
+      <span class="rule-hint">
+        📌 Khusus anggota yang memenuhi
+        persyaratan dan telah diverifikasi admin.
+      </span>
+
     </div>
 
     <span class="arrow">➜</span>
@@ -844,7 +647,7 @@ footer {
   </a>
 
 
-  <!-- 4. INFO MANCING -->
+  <!-- INFO MANCING -->
 
   <a
     class="card"
@@ -856,11 +659,19 @@ footer {
     <div class="icon">🎣</div>
 
     <div class="info">
+
       <h3>Info Mancing</h3>
 
       <p>
-        Informasi seputar WibuFish.
+        Tempat berbagi informasi, pengalaman,
+        dan aktivitas seputar WibuFish.
       </p>
+
+      <span class="rule-hint">
+        📌 Saling berbagi tips, hindari spam,
+        dan jangan menyebarkan informasi palsu.
+      </span>
+
     </div>
 
     <span class="arrow">➜</span>
@@ -870,9 +681,7 @@ footer {
 </section>
 
 
-<!-- =================================
-     PANEL PREMIUM
-================================= -->
+<!-- PANEL PREMIUM -->
 
 <div
   class="premium-info"
@@ -919,9 +728,40 @@ footer {
 </div>
 
 
-<!-- =================================
-     SHARE WEBSITE
-================================= -->
+<!-- PERHATIAN UMUM -->
+
+<section class="community-notice">
+
+  <h3>⚠️ PERHATIAN SELURUH ANGGOTA</h3>
+
+  <p>
+    Setiap grup memiliki fungsi dan aturan
+    masing-masing. Pastikan bergabung dan
+    beraktivitas sesuai tujuan grup.
+
+    <br><br>
+
+    Seluruh anggota WAJIB mematuhi peraturan
+    komunitas, menjaga sikap, serta menghormati
+    sesama anggota.
+
+    <br><br>
+
+    Pelanggaran terhadap ketentuan grup dapat
+    ditindak oleh pengurus sesuai tingkat
+    pelanggaran.
+  </p>
+
+  <strong>
+    🔥 SATU KOMUNITAS, SATU SOLIDARITAS!
+    <br>
+    WIBU KERAS — BERSATU DAN BERKEMBANG!
+  </strong>
+
+</section>
+
+
+<!-- SHARE WEBSITE -->
 
 <button
   class="share"
@@ -931,9 +771,7 @@ footer {
 </button>
 
 
-<!-- =================================
-     FOOTER
-================================= -->
+<!-- FOOTER -->
 
 <footer>
 
@@ -944,10 +782,6 @@ footer {
 
 </main>
 
-
-<!-- =================================
-     JAVASCRIPT
-================================= -->
 
 <script>
 
