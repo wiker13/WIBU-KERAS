@@ -5,8 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080000">
-<meta name="description" content="WIBU KERAS Official Community">
-<title>WIBU KERAS — Black Lotus</title>
+<title>WIBU KERAS — BLACK LOTUS</title>
 
 <style>
 * {
@@ -16,176 +15,235 @@
 }
 
 :root {
-  --red: #ff0033;
-  --pink: #ff1744;
+  --red: #ff003c;
+  --red2: #a90029;
   --dark: #080000;
-  --card: #160308;
+  --card: #19030a;
+  --text: #ff9aaa;
+  --glow: #ff003c66;
 }
 
 body {
   min-height: 100vh;
-  padding: 18px 10px;
+  padding: 15px 9px;
   font-family: Arial, sans-serif;
   color: white;
   background:
-    radial-gradient(ellipse at top, #35000c, transparent 55%),
-    radial-gradient(ellipse at bottom, #280008, transparent 55%),
+    radial-gradient(ellipse at top, #3a0010, transparent 60%),
     #050505;
+  animation: backgroundShift 12s ease-in-out infinite alternate;
+  overflow-x: hidden;
+}
+
+@keyframes backgroundShift {
+  0% {
+    background-color: #050505;
+    filter: hue-rotate(-12deg);
+  }
+  50% {
+    background-color: #100005;
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    background-color: #080000;
+    filter: hue-rotate(12deg);
+  }
 }
 
 .container {
+  position: relative;
   max-width: 650px;
   margin: auto;
-  padding: 18px;
+  padding: 0 17px 28px;
   border: 2px solid var(--red);
-  border-radius: 27px;
-  background: rgba(8, 2, 4, .96);
-  box-shadow:
-    0 0 12px var(--red),
-    inset 0 0 25px #ff003311;
-  animation: borderGlow 5s ease-in-out infinite alternate;
+  border-radius: 28px;
+  background: rgba(9, 2, 5, .96);
+  box-shadow: 0 0 25px var(--glow);
   overflow: hidden;
+  animation: containerGlow 6s ease-in-out infinite alternate;
 }
 
-@keyframes borderGlow {
+@keyframes containerGlow {
   0% {
-    border-color: #650014;
-    box-shadow: 0 0 8px #650014;
+    border-color: #650018;
+    box-shadow: 0 0 8px #650018;
   }
   50% {
-    border-color: #ff0033;
-    box-shadow: 0 0 22px #ff003388;
+    border-color: #ff1744;
+    box-shadow: 0 0 28px #ff174477;
   }
   100% {
-    border-color: #b00025;
-    box-shadow: 0 0 35px #ff003355;
+    border-color: #bd0034;
+    box-shadow: 0 0 18px #bd003488;
   }
 }
 
-/* HEADER */
+/* BANNER */
 
 .hero {
   text-align: center;
 }
 
 .hero-art {
-  height: 230px;
-  margin: -18px -18px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   position: relative;
-  background:
-    linear-gradient(to bottom, transparent 65%, #080204 100%),
-    url("assets/wibu-banner.jpg") center / cover no-repeat;
+  height: 235px;
+  margin: 0 -17px;
+  overflow: hidden;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.15);
+  animation: bannerGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes bannerGlow {
+  0% {
+    filter: brightness(.75) saturate(.85) sepia(.15);
+  }
+  50% {
+    filter: brightness(1) saturate(1.3) sepia(.1);
+  }
+  100% {
+    filter: brightness(.85) saturate(1.5) sepia(.25);
+  }
+}
+
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 55%,
+    #090205 100%
+  );
+  pointer-events: none;
 }
 
 .logo {
-  width: 140px;
-  height: 140px;
+  position: absolute;
+  z-index: 2;
+  width: 135px;
+  height: 135px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 3px solid var(--red);
   border-radius: 50%;
-  border: 3px solid #ff1744;
-  background:
-    url("assets/wibu-logo.jpg") center / cover no-repeat;
-  box-shadow:
-    0 0 15px #ff0033,
-    0 0 35px #ff003399;
-  animation: logoGlow 4s infinite alternate;
+  background: url("assets/wibu-logo.jpg") center / cover no-repeat;
+  animation: logoPulse 5s ease-in-out infinite alternate;
 }
 
-@keyframes logoGlow {
-  from {
-    box-shadow: 0 0 10px #8b001c;
+@keyframes logoPulse {
+  0% {
+    box-shadow: 0 0 8px #70001b;
+    border-color: #800020;
   }
-  to {
-    box-shadow: 0 0 30px #ff0033,
-                0 0 50px #a00022;
+  50% {
+    box-shadow: 0 0 30px #ff003c, 0 0 55px #ff003c66;
+    border-color: #ff1744;
+  }
+  100% {
+    box-shadow: 0 0 18px #c00032;
+    border-color: #bd0034;
   }
 }
+
+/* TITLE */
 
 h1 {
-  margin-top: 12px;
-  font-size: clamp(35px, 9vw, 52px);
+  margin-top: 15px;
+  font-size: clamp(35px, 9vw, 53px);
   font-style: italic;
   font-weight: 900;
   letter-spacing: -2px;
   background: linear-gradient(
     90deg,
-    #a00022,
+    #8b001e,
     #ff1744,
-    #ffffff,
-    #ff1744
+    #fff,
+    #ff1744,
+    #8b001e
   );
-  background-size: 200%;
+  background-size: 300% 100%;
   color: transparent;
   background-clip: text;
   -webkit-background-clip: text;
-  animation: textGlow 5s linear infinite;
+  animation: titleMove 6s linear infinite;
 }
 
-@keyframes textGlow {
-  to { background-position: 200% center; }
+@keyframes titleMove {
+  to { background-position: 300% center; }
 }
 
 .slogan {
-  margin-top: 10px;
-  color: #ff3155;
+  margin-top: 9px;
+  color: var(--red);
   font-size: 20px;
   letter-spacing: 8px;
-  text-shadow: 0 0 15px red;
+  animation: sloganGlow 5s infinite alternate;
+}
+
+@keyframes sloganGlow {
+  from { text-shadow: 0 0 4px #70001b; }
+  to { text-shadow: 0 0 18px #ff1744; }
 }
 
 .welcome {
   margin: 25px auto;
-  max-width: 500px;
-  color: #d6c4c8;
+  max-width: 520px;
+  color: #d7c2c7;
   font-size: 15px;
   line-height: 1.8;
 }
 
-/* TAG */
+/* TAGS */
 
 .tags {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 25px 0 35px;
+  margin: 25px 0 38px;
 }
 
 .tag {
-  padding: 11px 18px;
-  border: 1px solid #b00028;
+  padding: 11px 17px;
+  border: 1px solid var(--red);
   border-radius: 30px;
-  background: #180308;
-  color: #ff9aaa;
-  box-shadow: 0 0 10px #ff003322;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 0 10px var(--glow);
+  animation: tagGlow 6s infinite alternate;
 }
 
-/* MENU TITLE */
+@keyframes tagGlow {
+  from { border-color: #650018; }
+  to { border-color: #ff1744; }
+}
+
+/* MENU */
 
 .section-title {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 20px;
-  color: #ff3155;
+  color: var(--red);
   font-size: 19px;
   letter-spacing: 2px;
 }
 
 .section-title::after {
   content: "";
-  flex: 1;
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    #ff0033,
-    transparent
-  );
+  flex: 1;
+  background: linear-gradient(90deg, var(--red), transparent);
 }
-
-/* MENU CARD */
 
 .menu {
   display: flex;
@@ -197,30 +255,32 @@ h1 {
   display: flex;
   align-items: center;
   gap: 15px;
-  min-height: 105px;
-  padding: 15px;
-  border: 2px solid #9b0024;
+  min-height: 110px;
+  padding: 14px;
+  border: 2px solid #990025;
   border-radius: 23px;
-  background: linear-gradient(
-    110deg,
-    #1b050b,
-    #090204
-  );
+  background: linear-gradient(110deg, #21050d, #090204);
   color: white;
   text-decoration: none;
-  box-shadow: 0 0 10px #ff003344;
-  transition: .3s;
-  animation: cardGlow 5s infinite alternate;
+  box-shadow: 0 0 12px var(--glow);
+  transition: transform .25s, box-shadow .25s;
+  animation: cardPulse 7s ease-in-out infinite alternate;
 }
 
-@keyframes cardGlow {
-  from { border-color: #600018; }
-  to { border-color: #ff1744; }
+@keyframes cardPulse {
+  0% {
+    border-color: #580017;
+    box-shadow: 0 0 5px #580017;
+  }
+  100% {
+    border-color: #ff1744;
+    box-shadow: 0 0 16px #ff174455;
+  }
 }
 
 .card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0 20px #ff0033;
+  box-shadow: 0 0 25px #ff003c;
 }
 
 .card:active {
@@ -228,16 +288,21 @@ h1 {
 }
 
 .icon {
-  width: 72px;
-  height: 72px;
+  width: 75px;
+  height: 75px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border: 2px solid #d00030;
-  border-radius: 18px;
-  background: #21040c;
-  font-size: 37px;
-  box-shadow: 0 0 12px #ff003344;
+  border: 2px solid var(--red);
+  border-radius: 19px;
+  background: linear-gradient(135deg, #36000e, #120208);
+  font-size: 38px;
+  animation: iconPulse 5s infinite alternate;
+}
+
+@keyframes iconPulse {
+  from { box-shadow: 0 0 5px #70001b; }
+  to { box-shadow: 0 0 18px #ff003c88; }
 }
 
 .info {
@@ -246,42 +311,48 @@ h1 {
 }
 
 .info h3 {
-  margin-bottom: 8px;
+  margin-bottom: 7px;
   font-size: 18px;
+  color: #fff;
 }
 
 .info p {
-  color: #c9aab2;
+  color: #cbaab3;
   font-size: 13px;
   line-height: 1.5;
 }
 
 .arrow {
-  color: #ff1744;
+  flex-shrink: 0;
+  color: var(--red);
   font-size: 34px;
-  font-weight: bold;
-  text-shadow: 0 0 12px red;
+  text-shadow: 0 0 12px var(--red);
 }
 
 /* PREMIUM */
 
 .premium-info {
   display: none;
-  margin-top: 12px;
-  padding: 18px;
-  border: 1px solid #ff1744;
-  border-radius: 18px;
-  background: #170309;
+  margin-top: 15px;
+  padding: 20px;
+  border: 2px solid var(--red);
+  border-radius: 20px;
+  background: #160309;
   text-align: center;
-  box-shadow: 0 0 15px #ff003344;
+  animation: panelGlow 5s infinite alternate;
 }
 
 .premium-info.show {
   display: block;
 }
 
+@keyframes panelGlow {
+  from { box-shadow: 0 0 5px #70001b; }
+  to { box-shadow: 0 0 20px #ff003c66; }
+}
+
 .premium-info h3 {
-  color: #ff3155;
+  color: var(--red);
   margin-bottom: 12px;
 }
 
@@ -292,14 +363,17 @@ h1 {
 }
 
 .premium-info strong {
-  color: #ff3155;
-  font-size: 25px;
+  display: inline-block;
+  margin: 15px 0;
+  color: #ff1744;
+  font-size: 30px;
+  text-shadow: 0 0 15px red;
 }
 
 .close-btn {
   margin-top: 15px;
-  padding: 10px 22px;
-  border: 1px solid #ff1744;
+  padding: 11px 22px;
+  border: 1px solid var(--red);
   border-radius: 10px;
   background: #35000c;
   color: white;
@@ -312,27 +386,25 @@ h1 {
   width: 100%;
   margin-top: 30px;
   padding: 18px;
-  border: 2px solid #d00030;
+  border: 2px solid var(--red);
   border-radius: 17px;
-  background: linear-gradient(
-    90deg,
-    #20030a,
-    #39000e,
-    #20030a
-  );
-  color: #ff8298;
+  background: linear-gradient(90deg, #21030b, #480010, #21030b);
+  color: #ff9aaa;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 0 15px #ff003344;
+  box-shadow: 0 0 15px var(--glow);
+  animation: shareGlow 5s infinite alternate;
 }
 
-/* FOOTER */
+@keyframes shareGlow {
+  from { border-color: #70001b; }
+  to { border-color: #ff1744; }
+}
 
 footer {
   margin-top: 28px;
-  padding-bottom: 15px;
-  color: #987c83;
+  color: #aa7e88;
   text-align: center;
   font-size: 12px;
   line-height: 2;
@@ -340,27 +412,28 @@ footer {
 
 @media (max-width: 420px) {
   .container {
-    padding: 13px;
+    padding: 0 12px 25px;
   }
 
   .hero-art {
     height: 205px;
-    margin: -13px -13px 0;
+    margin: 0 -12px;
   }
 
   .logo {
-    width: 120px;
-    height: 120px;
+    width: 115px;
+    height: 115px;
   }
 
   .card {
+    min-height: 100px;
     gap: 11px;
-    padding: 12px;
+    padding: 11px;
   }
 
   .icon {
-    width: 62px;
-    height: 62px;
+    width: 65px;
+    height: 65px;
     font-size: 32px;
   }
 
@@ -373,7 +446,16 @@ footer {
   }
 
   .arrow {
-    font-size: 27px;
+    font-size: 28px;
+  }
+}
+
+/* HORMATI PENGATURAN GERAKAN PERANGKAT */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 </style>
@@ -386,11 +468,15 @@ footer {
 <header class="hero">
 
   <div class="hero-art">
+    <img
+      class="banner-image"
+      src="assets/wibu-banner.jpg"
+      alt="Banner WIBU KERAS"
+    >
     <div class="logo"></div>
   </div>
 
   <h1>WIBU KERAS</h1>
-
   <div class="slogan">二次元最高</div>
 
   <p class="welcome">
@@ -406,9 +492,7 @@ footer {
 
 </header>
 
-<h2 class="section-title">
-  ✦ MENU KOMUNITAS
-</h2>
+<h2 class="section-title">✦ MENU KOMUNITAS</h2>
 
 <section class="menu">
 
@@ -457,23 +541,15 @@ href="https://chat.whatsapp.com/FM9SbG3qdO5EeDPVN1VaNR?s=cl&p=a&iam=2">
 
 <div class="premium-info" id="premiumInfo">
   <h3>👑 AKSES INFO PREMIUM</h3>
-
   <p>
-    Grup ini khusus untuk member WIBU KERAS
+    Grup khusus member WIBU KERAS
     dengan total donasi minimal:
   </p>
-
-  <br>
-
   <strong>50.000+</strong>
-
-  <br><br>
-
   <p>
-    Silakan hubungi admin untuk verifikasi
-    total donasi sebelum mendapatkan akses.
+    Hubungi admin untuk verifikasi donasi
+    sebelum mendapatkan akses grup.
   </p>
-
   <button class="close-btn" onclick="togglePremium()">
     TUTUP
   </button>
